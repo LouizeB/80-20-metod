@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Método 80/20 animado</title>
-<meta name="claude:search" content="Atlas científico e anatômico, animado, do método 80/20 de design em código: o design entrega 80% da tela já em código com o design system e a engenharia completa os 20%. Organizado em seis partes com figuras numeradas, desenhos de linha, eixos, planos em perspectiva e cores por categoria, com modo claro e escuro e um apêndice para baixar a skill e usá-la em outras ferramentas de IA. O leitor liga camadas, troca estados com controle de velocidade e acompanha diagramas em loop.">
+<meta name="claude:search" content="Atlas científico e anatômico, animado, do método 80/20 de design em código: o design entrega 80% da tela já em código com o design system e a engenharia completa os 20%. Organizado em seis partes com figuras numeradas, desenhos de linha, eixos, planos em perspectiva e cores por categoria, com modo claro e escuro e uma parte final para baixar e instalar a skill de trabalho do método em ferramentas de IA. O leitor liga camadas, troca estados com controle de velocidade e acompanha diagramas em loop.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('t8020')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -64,7 +64,7 @@ svg text{font-family:var(--mono)}
 @media(max-width:900px){.idx{position:static}}
 </style>
 <nav class="idx"><div class="wrap scroll">
-  <a href="#ler">como ler</a><a href="#parte1">1. o problema</a><a href="#parte2">2. o método</a><a href="#parte3">3. o design system</a><a href="#parte4">4. na prática</a><a href="#parte5">5. pessoas</a><a href="#parte6">6. adoção</a><a href="#use">usar a skill</a>
+  <a href="#ler">como ler</a><a href="#parte1">1. o problema</a><a href="#parte2">2. o método</a><a href="#parte3">3. o design system</a><a href="#parte4">4. na prática</a><a href="#parte5">5. pessoas</a><a href="#parte6">6. adoção</a><a href="#use">7. aplicar</a>
 </div></nav>
 
 <style>
@@ -409,101 +409,252 @@ svg text{font-family:var(--mono)}
 
 <!-- USE -->
 <section class="ch" id="use">
-  <header><div><span class="n">apêndice</span><h2>use este atlas em outras ferramentas</h2></div>
-  <p>O jeito de montar esta página virou uma skill: instruções que uma IA segue para transformar qualquer método, artigo ou processo num atlas animado como este. Baixe os arquivos e aplique na ferramenta que você usa.</p></header>
+  <header><div><span class="n">parte 7</span><h2>aplique o método no seu time</h2></div>
+  <p>O 80/20 virou uma skill de trabalho. Instalada na sua ferramenta de IA, ela monta telas com os componentes do seu design system, faz todos os estados, separa o que é da engenharia e fecha a entrega com uma checklist. Instale, abra um fluxo piloto e comece.</p></header>
   <div class="grid">
-    <article class="pl"><span class="fn">kit</span><h3>Arquivos</h3><div class="en2">Downloads</div>
-      <p class="lead">Quatro arquivos, para servir em qualquer ferramenta.</p>
+    <article class="pl" id="f71"><span class="fn">fig. 7.1</span><h3>O que a skill faz</h3><div class="en2">What the skill does</div>
+      <p class="lead">Ela segue o método passo a passo, sempre a partir do design system do seu projeto.</p>
+      <svg viewBox="10 4 250 244" aria-label="Seis etapas da skill em sequência" id="skflow"></svg>
+      <p class="cap"><b>Repare:</b> as etapas verdes são os 80% do design; a última, azul, é a entrega para a engenharia.</p></article>
+
+    <article class="pl" id="f72"><span class="fn">fig. 7.2</span><h3>O que vem no kit</h3><div class="en2">What's in the kit</div>
+      <p class="lead">A skill vem com cinco modelos que organizam o trabalho sem precisar de ferramenta especial.</p>
+      <ul class="kit">
+        <li><b>CONTRATO-80.md</b><span>checklist: a tela só conta como entregue se passar</span></li>
+        <li><b>HANDOFF.md</b><span>o que o design entregou e o que a engenharia completa</span></li>
+        <li><b>MAPA-DE-TELAS.md</b><span>IDs por canal: A app, W site, E e-mail</span></li>
+        <li><b>LACUNAS-DS.md</b><span>o que faltou no DS, sem criar componente por fora</span></li>
+        <li><b>DECISOES.md</b><span>antes, explorações e decisão final de cada tela</span></li>
+      </ul>
+      <p class="cap"><b>Repare:</b> são arquivos de texto simples; ficam no próprio repositório.</p></article>
+
+    <article class="pl" id="f73"><span class="fn">fig. 7.3</span><h3>Baixar</h3><div class="en2">Download</div>
+      <p class="lead">Escolha o formato da sua ferramenta.</p>
       <div class="dl">
-        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/atlas-cientifico-animado.skill"><b>atlas-cientifico-animado.skill</b><small>pacote para Claude: instruções e página de exemplo</small></a>
-        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/SKILL.md"><b>SKILL.md</b><small>instruções no formato de skill</small></a>
-        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/prompt-atlas.md"><b>prompt-atlas.md</b><small>as mesmas instruções como prompt, para qualquer IA</small></a>
-        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/exemplo-metodo-8020.html"><b>exemplo-metodo-8020.html</b><small>esta página, como modelo para a IA</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/metodo/metodo-8020.skill"><b>metodo-8020.skill</b><small>pacote com a skill e os modelos (Claude, Claude Code)</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/metodo/metodo-8020-instrucoes.md"><b>metodo-8020-instrucoes.md</b><small>tudo num arquivo só, para qualquer IA ou AGENTS.md</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/tree/main/metodo/metodo-8020"><b>pasta metodo-8020</b><small>ver os arquivos no GitHub</small></a>
       </div>
-      <p class="cap"><b>Repare:</b> o exemplo é o que mais melhora o resultado. Anexe junto sempre que a ferramenta deixar.</p></article>
+      <p class="cap"><b>Repare:</b> o conteúdo é o mesmo; só muda o formato.</p></article>
 
-    <article class="pl"><span class="fn">ferramenta</span><h3>Claude</h3><div class="en2">claude.ai e app</div>
-      <ol class="how"><li>Baixe o <code>.skill</code>.</li><li>Envie o arquivo na área de skills do Claude (pode depender das permissões da sua organização).</li><li>Peça: “faz um atlas animado do processo X”.</li></ol>
-      <p class="cap"><b>Repare:</b> sem acesso a skills, cole o <code>prompt-atlas.md</code> e anexe o exemplo.</p></article>
+    <article class="pl"><span class="fn">instalar</span><h3>Claude</h3><div class="en2">claude.ai e app</div>
+      <ol class="how"><li>Baixe o <code>metodo-8020.skill</code>.</li><li>Adicione na área de skills do Claude (pode depender das permissões da sua organização).</li><li>Ligue um conector ao repositório ou anexe os arquivos do seu design system.</li></ol>
+      <p class="cap"><b>Repare:</b> sem skills, cole o <code>metodo-8020-instrucoes.md</code> num projeto do Claude.</p></article>
 
-    <article class="pl"><span class="fn">ferramenta</span><h3>Claude Code</h3><div class="en2">terminal e IDE</div>
-      <ol class="how"><li>Descompacte o <code>.skill</code>.</li><li>Coloque a pasta em <code>~/.claude/skills/</code> (para todos os projetos) ou em <code>.claude/skills/</code> (só para o projeto).</li><li>Peça o atlas no chat do projeto.</li></ol>
-      <p class="cap"><b>Repare:</b> a pasta precisa manter o <code>SKILL.md</code> e a pasta <code>assets/</code> juntos.</p></article>
+    <article class="pl"><span class="fn">instalar</span><h3>Claude Code</h3><div class="en2">terminal e IDE</div>
+      <ol class="how"><li>Descompacte o <code>.skill</code>.</li><li>Coloque a pasta em <code>.claude/skills/</code> do repositório do produto (ou em <code>~/.claude/skills/</code> para todos).</li><li>Abra o projeto que já tem o design system instalado.</li></ol>
+      <p class="cap"><b>Repare:</b> é o melhor cenário: a IA lê o DS e roda a tela de verdade.</p></article>
 
-    <article class="pl"><span class="fn">ferramenta</span><h3>Cursor e Windsurf</h3><div class="en2">regras do projeto</div>
-      <ol class="how"><li>Crie um arquivo de regra do projeto (por exemplo em <code>.cursor/rules/</code>).</li><li>Cole o conteúdo do <code>prompt-atlas.md</code>.</li><li>Salve o exemplo HTML no repositório e cite o caminho na regra.</li></ol>
-      <p class="cap"><b>Repare:</b> deixe a regra para uso sob pedido, para não pesar em todas as conversas.</p></article>
+    <article class="pl"><span class="fn">instalar</span><h3>Cursor, Windsurf e VS Code</h3><div class="en2">regras do projeto</div>
+      <ol class="how"><li>Crie uma regra do projeto (no Cursor, em <code>.cursor/rules/</code>).</li><li>Cole o <code>metodo-8020-instrucoes.md</code>.</li><li>No Copilot, use <code>.github/copilot-instructions.md</code>.</li></ol>
+      <p class="cap"><b>Repare:</b> a regra precisa estar no repositório onde o DS está instalado.</p></article>
 
-    <article class="pl"><span class="fn">ferramenta</span><h3>ChatGPT e Gemini</h3><div class="en2">GPT, Gem ou projeto</div>
-      <ol class="how"><li>Crie um GPT, Gem ou projeto com instruções próprias.</li><li>Cole o <code>prompt-atlas.md</code> nas instruções.</li><li>Anexe o exemplo HTML como arquivo de conhecimento.</li></ol>
-      <p class="cap"><b>Repare:</b> peça a página em um único arquivo HTML e abra no navegador para conferir.</p></article>
+    <article class="pl"><span class="fn">instalar</span><h3>ChatGPT e Gemini</h3><div class="en2">GPT, Gem ou projeto</div>
+      <ol class="how"><li>Crie um GPT, Gem ou projeto com instruções próprias.</li><li>Cole o <code>metodo-8020-instrucoes.md</code>.</li><li>Anexe a documentação do seu design system como conhecimento.</li></ol>
+      <p class="cap"><b>Repare:</b> sem acesso ao código, a IA gera telas; confira se usam os componentes reais.</p></article>
 
-    <article class="pl"><span class="fn">ferramenta</span><h3>Copilot, Codex e agentes</h3><div class="en2">AGENTS.md e similares</div>
-      <ol class="how"><li>Copie o <code>prompt-atlas.md</code> para o arquivo de instruções do repositório (<code>AGENTS.md</code> ou <code>.github/copilot-instructions.md</code>).</li><li>Coloque o exemplo HTML no repositório.</li><li>Peça a página ao agente.</li></ol>
-      <p class="cap"><b>Repare:</b> agentes que rodam código podem testar a página sozinhos; peça que confiram claro, escuro e celular.</p></article>
+    <article class="pl"><span class="fn">instalar</span><h3>Codex e outros agentes</h3><div class="en2">AGENTS.md</div>
+      <ol class="how"><li>Copie o <code>metodo-8020-instrucoes.md</code> para o <code>AGENTS.md</code> do repositório.</li><li>Copie os modelos para uma pasta <code>docs/8020/</code>.</li><li>Peça a primeira tela do piloto.</li></ol>
+      <p class="cap"><b>Repare:</b> peça ao agente que rode a checklist antes de entregar.</p></article>
 
-    <article class="pl full"><span class="fn">conteúdo</span><h3>Instruções da skill</h3><div class="en2">SKILL.md · ler ou copiar</div>
+    <article class="pl" id="f74"><span class="fn">fig. 7.4</span><h3>Pedidos para começar</h3><div class="en2">Starter prompts</div>
+      <p class="lead">Copie e adapte para o seu fluxo.</p>
+      <div class="asks" id="asks"></div>
+      <p class="cap"><b>Repare:</b> todo pedido cita um ID de tela ou de fluxo. É o que deixa o pedido preciso.</p></article>
+
+    <article class="pl full"><span class="fn">conteúdo</span><h3>Instruções completas</h3><div class="en2">metodo-8020-instrucoes.md · ler ou copiar</div>
       <div class="chips"><button id="cpy" style="--c:var(--g)">Copiar instruções</button><span class="note" id="cpyMsg" aria-live="polite"></span></div>
-      <details><summary>Ver o texto completo</summary><pre id="skillTxt">---
-name: atlas-cientifico-animado
-description: Transforma um método, artigo ou processo em uma página explicativa animada no estilo de atlas científico e anatômico (pranchas numeradas, desenhos de linha, Gestalt, modo claro/escuro). Use quando pedirem página explicativa animada, atlas, explainer visual ou &quot;estilo mapa anatômico/científico&quot;.
----
+      <details><summary>Ver o texto completo</summary><pre id="skillTxt">&lt;!-- Instruções do método 80/20 para qualquer IA. Cole em AGENTS.md, regras do projeto, instruções de GPT/Gem ou no início da conversa. --&gt;
 
-# Atlas científico animado
+# Método 80/20
 
-Página HTML única, sem build, que explica um método como um atlas: capítulos, pranchas numeradas e figuras SVG animadas em loop. Referência pronta: `assets/exemplo-metodo-8020.html` (atlas do método 80/20). Leia o exemplo antes de construir e reaproveite o CSS, o JS e os padrões de figura.
+Cada tela é construída uma vez só. O design entrega 80% já em código, com o design system real. A engenharia faz os 20% que só ela sabe fazer. Ninguém refaz o trabalho de ninguém.
 
-## Fluxo
+O nome não tem relação com o princípio de Pareto: os números dizem quem faz o quê na mesma tela.
 
-1. **Reunir o conteúdo.** Leia o artigo ou texto-fonte (projeto, docs, conversas anteriores). Extraia: tese em 1 frase, problema, mecanismo, partes, papéis, riscos, primeiros passos. Não invente números, depoimentos nem resultados; dados de exemplo levam a marca &quot;ilustrativo&quot;.
-2. **Planejar capítulos.** De 5 a 7 partes, com 3 pranchas cada (ou 1 larga + 1). Estrutura padrão:
-   - como ler este atlas (regras de Gestalt usadas)
-   - parte 1 o problema · parte 2 o método · parte 3 a base/estrutura · parte 4 na prática · parte 5 pessoas · parte 6 adoção
-3. **Abrir com a fig. 0.** Um diagrama-síntese em perspectiva: eixos com &quot;+&quot;, ponto de origem rotulado, planos que crescem em profundidade, linhas de projeção tracejadas, rótulo &quot;título:&quot; + descrição curta acima de cada plano.
-4. **Escrever cada prancha** nesta ordem fixa (hierarquia):
-   `fig. N.N` → título (mono, 20px) → subtítulo em inglês → explicação (1 a 2 frases, sans 15px) → figura SVG → nota **&quot;Repare:&quot;** dizendo onde olhar.
-5. **Animar** cada figura com uma ideia de movimento ligada ao conteúdo (ver catálogo).
-6. **Verificar**: renderizar com Playwright em 1320px e 390px, nos dois temas, checar erros de console, rótulos cortados ou sobrepostos e largura sem rolagem horizontal (só a fig. 0 rola no celular).
-7. **Entregar** como artefato; se pedirem, enviar para um repositório (index.html + README) e Vercel como site estático (framework &quot;Other&quot;, sem build).
+| Design entrega (80%) | Engenharia completa (20%) |
+|---|---|
+| Tela montada com componentes de produção do DS | Integração com APIs e dados reais |
+| Todos os estados: vazio, carregando, erro, sucesso | Regras de negócio |
+| Navegação entre as telas do fluxo | Testes |
+| Textos finais (sem lorem ipsum) | Performance |
+| Variações testadas com usuários | Publicação |
+| Acessibilidade que vem dos componentes | |
 
-## Estética
+## Antes de começar: contexto do design system
 
-- **Tipografia:** IBM Plex Mono para títulos, rótulos e legendas; IBM Plex Sans para texto corrido (legibilidade). Título da página em minúsculas com cursor `_` piscando.
-- **Desenho:** linhas de tinta finas, formas neutras em cinza (`--bone`, `--st`) como fundo; cor só no que importa. Rótulos com linha de chamada (`.lb` + `.en` em inglês menor).
-- **Cores por categoria (sempre as mesmas):** terracota `#c96a5c`, ocre `#d9b45a`, verde `#8bbf6a`, lilás `#c58cc4`, azul `#5b6fd6`. Defina o significado de cada uma na legenda do topo e mantenha em todas as figuras.
-- **Temas:** claro padrão, botão &quot;Modo escuro&quot; que grava em `localStorage`; todas as cores via variáveis CSS com versão `[data-theme=dark]`. Nada de `#fff`/`#333` fixo dentro de SVG, exceto texto sobre círculo colorido.
+1. Ache o design system em código: o pacote instalado (`package.json`), a pasta de componentes, os tokens e a documentação (Storybook, site de docs, README).
+2. Liste quais componentes, tokens e padrões existem. Use só o que está listado.
+3. Se não achar o design system, pare e pergunte onde ele está. Sem DS em código o método não funciona: o resultado vira “tela bonita e genérica” que a engenharia vai refazer.
 
-## Gestalt e espaçamento
+## Fluxo de trabalho
 
-- **Semelhança:** cada cor = uma categoria, em todo o atlas.
-- **Proximidade:** escala de 8px. Dentro da prancha 4–16px; entre pranchas 24px; entre capítulos 64px.
-- **Região comum:** cada capítulo numa faixa `--band` com cantos arredondados; pranchas brancas dentro.
-- **Continuidade:** setas, linhas e passos ligados guiam a sequência.
-- **Figura e fundo:** cinza para contexto, cor para o foco.
-- **Hierarquia:** cabeçalho de capítulo em 2 colunas (número + título | parágrafo), com linha de 1.5px embaixo.
-- Grade de 3 colunas (2 em ≤1100px, 1 em ≤720px), `align-items:start` para não sobrar espaço vazio dentro das pranchas; a nota &quot;Repare&quot; vem logo após a figura, nunca empurrada para o fundo.
+1. **Mapear o fluxo e dar IDs.** Agrupe as telas por fluxo e dê um ID com prefixo por canal: `A` app, `W` site, `E` e-mail (ex.: `A1.1`, `A1.2`). Registre em `MAPA-DE-TELAS.md` (modelo no fim deste arquivo).
+2. **Montar a tela com componentes de produção.** Importe do pacote do DS. Nada de componente “parecido” feito à mão, valor fixo de cor, fonte ou espaçamento: use tokens. Se faltar algo no DS, não invente: registre em `LACUNAS-DS.md` e use a alternativa mais próxima que exista.
+3. **Fazer todos os estados.** Vazio, carregando, erro e sucesso, além dos que o fluxo exigir (sem permissão, offline, primeiro acesso, volta de quem já usa). Cada estado precisa ser alcançável com um clique ou parâmetro, para revisão.
+4. **Escrever os textos finais.** Mensagens de erro claras, com o caminho para resolver. Nada de lorem ipsum.
+5. **Ligar a navegação.** As telas do fluxo navegam entre si como no produto.
+6. **Garantir a acessibilidade.** Use as propriedades de acessibilidade dos componentes (rótulos, descrições, ordem de foco). Confira contraste e uso só com teclado.
+7. **Isolar os dados de exemplo.** Coloque dados falsos em arquivos de fixture com o formato que a API deve ter. Essa é a fronteira com a engenharia: ela troca a fixture pela chamada real, sem mexer na tela.
+8. **Marcar o que é da engenharia.** Comentários `// 20%: ...` nos pontos de integração, regras e validações de servidor.
+9. **Fechar o contrato de entrega.** Preencha `HANDOFF.md` e a checklist de `CONTRATO-80.md`. A tela só conta como entregue se passar na checklist.
+10. **Guardar a história.** Em `DECISOES.md`, registre por tela: como era, o que foi explorado e a decisão final.
 
-## Catálogo de animações (SVG + CSS)
+## Revisar uma tela (“isto cumpre os 80%?”)
 
-- **Sequência em loop** (`seq()` do exemplo): elementos com `data-s=&quot;n&quot;` ganham `.on` em ordem, só quando visíveis (IntersectionObserver). Use com `.fx` (fade) e `.dw` (traço desenhando).
-- **Esteira com perdas:** itens deslizando (`mv`) e alguns caindo no meio (`lost`).
-- **Fluxo de dados:** `stroke-dasharray` correndo (`flow`).
-- **Barra que cresce** (`grow`), **anel pulsando** (`ring`), **forma instável** (`wob`), **peça flutuando** (`float`), **esqueleto carregando** (`pulse`), **cursor** (`blink`).
-- **Interativas:** camadas isométricas liga/desliga (vista explodida); player de estados com pausar e velocidade 0,5x/1x/2x; árvore de IDs com destaque.
-- Sempre: `@media (prefers-reduced-motion:reduce)` desliga animações e `seq()` mostra o estado final.
+Responda item a item da checklist em `CONTRATO-80.md` (modelo no fim deste arquivo), apontando arquivo e linha de cada problema. Os principais são componente fora do DS, valor fixo no lugar de token, estado faltando, lorem ipsum e dado misturado à tela.
+
+## Fonte da verdade
+
+O código é a fonte única. Não mantenha um arquivo de desenho em paralelo como referência: duas fontes divergem. Se houver testes visuais, use-os para avisar quando o produto se afastar do design.
+
+## Começar um piloto
+
+1. Escolha um fluxo com componentes já maduros no DS.
+2. Defina o contrato de 80% com a engenharia antes de começar.
+3. Meça desde o primeiro dia: horas de engenharia poupadas por tela, percentual do código do design aproveitado em produção, divergências entre protótipo e produto e custo de IA por tela.
+4. Depois do piloto, converse com o time: o que funcionou, o que falta na ferramenta e o que falta no DS.
+5. Expanda por fluxo, não por decreto.
 
 ## Armadilhas
 
-- Rótulos longos em SVG estouram: abrevie, quebre com `|` em `&lt;tspan&gt;` ou reduza para 10px naquela figura.
-- Marcadores (`marker`) definidos em um SVG valem na página toda; defina uma vez.
-- Script único no fim do `&lt;body&gt;`, dentro de `{ }`; rode `node --check` no JS extraído.
-- Não use nomes internos da empresa em versões públicas, salvo pedido.
+- **80% mal feitos custam mais que 0%.** Estrutura ruim faz a engenharia reescrever. A qualidade do código é critério de entrega.
+- **Componente fora do sistema.** A vontade de criar algo “só para esta tela” volta rápido. Use o caminho de proposta (`LACUNAS-DS.md`).
+- **Curva de aprendizado.** É uma mudança de modelo de trabalho, não uma troca de ferramenta. Explique o que fez e por quê, em linguagem simples, para quem está começando com código.
+- **Ferramenta como objetivo.** O objetivo é parar de construir duas vezes.
+
+## Como falar com o designer
+
+Muitos designers têm medo de “quebrar alguma coisa”. Explique em passos curtos, mostre onde está cada tela pelo ID e lembre que montar com componentes prontos é seguro: o componente já é acessível e testado.
+
+## Funciona com qualquer ferramenta
+
+Kit de protótipo, Storybook, ferramenta própria, IA que gera telas ou editor de código. A única pergunta que decide se a ferramenta serve: a tela que sai dali usa os componentes de produção do design system?
+
+---
+
+# Modelos
+
+## Arquivo: CONTRATO-80.md
+
+````markdown
+# Contrato de 80% — checklist de entrega
+
+Tela: `____` (ID)  ·  Fluxo: `____`  ·  Data: `____`
+
+## Estrutura
+- [ ] Só componentes de produção do design system (nenhum “parecido” feito à mão)
+- [ ] Cores, tipografia, espaçamento e raios vêm de tokens (nenhum valor fixo)
+- [ ] Código organizado e legível; a engenharia não precisa reescrever
+
+## Estados
+- [ ] Vazio
+- [ ] Carregando
+- [ ] Erro (com mensagem clara e caminho para resolver)
+- [ ] Sucesso
+- [ ] Outros estados do fluxo: ____
+- [ ] Cada estado é alcançável para revisão
+
+## Conteúdo e navegação
+- [ ] Textos finais, sem lorem ipsum
+- [ ] Navegação entre as telas do fluxo funcionando
+- [ ] Variações testadas com usuários registradas
+
+## Acessibilidade
+- [ ] Rótulos e descrições dos componentes preenchidos
+- [ ] Ordem de foco lógica; dá para usar só com teclado
+- [ ] Contraste conferido
+
+## Fronteira com a engenharia (20%)
+- [ ] Dados de exemplo isolados em fixtures, com o formato esperado da API
+- [ ] Pontos de integração, regras e validações marcados com `// 20%:`
+- [ ] `HANDOFF.md` preenchido
+
+## Lacunas
+- [ ] Faltas do DS registradas em `LACUNAS-DS.md`
+````
+
+## Arquivo: HANDOFF.md
+
+````markdown
+# Handoff 80/20 — fluxo `____`
+
+## O que o design entregou (80%)
+| ID | Tela | Estados | Arquivo |
+|---|---|---|---|
+| A1.1 | | vazio, carregando, erro, sucesso | |
+
+## O que a engenharia completa (20%)
+| ID | Integração / API | Regras de negócio | Testes | Observações |
+|---|---|---|---|---|
+| A1.1 | | | | |
+
+## Fixtures → API
+| Fixture | Endpoint esperado | Formato |
+|---|---|---|
+| | | |
+
+## Pontos marcados no código
+Busque por `// 20%:` no repositório.
+
+## Decisões e dúvidas abertas
+-
+````
+
+## Arquivo: MAPA-DE-TELAS.md
+
+````markdown
+# Mapa de telas
+
+Prefixos por canal: `A` app · `W` site · `E` e-mail. Formato: canal + fluxo + tela (ex.: `A1.4`).
+
+| ID | Fluxo | Tela | Estados | Status (rascunho, 80%, em engenharia, publicada) |
+|---|---|---|---|---|
+| A1.1 | | | | |
+| A1.2 | | | | |
+| W1.1 | | | | |
+| E1.1 | | | | |
+
+Pedidos de ajuste citam o ID: “muda o texto da A1.4”.
+````
+
+## Arquivo: LACUNAS-DS.md
+
+````markdown
+# Lacunas do design system
+
+Quando faltar um componente, token ou padrão, não crie um “só para esta tela”. Registre aqui e use a alternativa mais próxima que exista.
+
+| Data | Tela (ID) | O que faltou | Alternativa usada | Proposta para o DS | Status |
+|---|---|---|---|---|---|
+| | | | | | aberta |
+````
+
+## Arquivo: DECISOES.md
+
+````markdown
+# Decisões de design
+
+Uma entrada por mudança relevante. Quando alguém perguntar “por que ficou assim?”, a resposta está aqui.
+
+## A1.4 — título da decisão (data)
+- **Antes:** como era (print ou commit)
+- **Explorações:** o que foi testado
+- **Decisão:** o que ficou e por quê
+````
 </pre></details></article>
   </div>
 </section>
 </main>
 
 <style>
+.kit{list-style:none;padding:0;margin:0 0 var(--s2);display:grid;gap:8px}
+.kit li{padding:10px 12px;border-left:3px solid var(--g);background:var(--band);border-radius:0 6px 6px 0}
+.kit b{display:block;font:600 13px var(--mono)}.kit span{font-size:13.5px;color:var(--ink2)}
+.asks{display:grid;gap:8px;margin-bottom:var(--s2)}
+.asks button{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--plate);font:13px/1.45 var(--mono);min-height:44px}
+.asks button:hover{border-color:var(--ink)}
+.asks button.ok{border-color:var(--g)}
 .dl{display:grid;gap:8px;margin-bottom:var(--s2)}
 .dl a{display:block;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none}
 .dl a:hover{background:var(--gT)}
@@ -661,6 +812,15 @@ seq($('#f63'),{max:5,step:900,hold:3000});
 // outras sequências
 [['#f12',3,900],['#f13',6,800],['#f22',5,700],['#f31',4,900],['#f32',3,900],['#f45',3,800],['#f51',3,800],['#f52',3,1000],['#f61',4,900]].forEach(([s,m,t])=>seq($(s),{max:m,step:t,hold:3000}));
 seq($('#f62'),{max:1,step:2000,hold:2000});
+
+// fig 7.1 etapas da skill
+const sk=[['lê o design system','componentes, tokens, docs','g'],['mapeia telas e IDs','A1.1, A1.2, W1.1','g'],['monta com componentes','sem valor fixo','g'],['faz todos os estados','vazio, carregando, erro','g'],['textos e acessibilidade','sem lorem ipsum','g'],['entrega os 80%','checklist + HANDOFF','b']];
+$('#skflow').innerHTML=`<path d="M30 20V230" stroke="var(--line)" stroke-width="3"/>`+sk.map(([t,d,c],i)=>{const y=24+i*40;return `<circle class="bn" cx="30" cy="${y}" r="11"/><circle class="fx" data-s="${i+1}" cx="30" cy="${y}" r="11" fill="var(--${c})"/><text x="30" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${i+1}</text><text class="lb" x="54" y="${y}">${t}</text><text class="en" x="54" y="${y+12}">${d}</text>`}).join('');
+seq($('#f71'),{max:6,step:700,hold:2800});
+// pedidos
+const asks=['Monte o fluxo A1 (cadastro) com o nosso design system seguindo o método 80/20.','Faça todos os estados da tela A1.4: vazio, carregando, erro e sucesso.','Revise a A1.4 com a checklist do CONTRATO-80 e aponte o que falta.','Gere o HANDOFF do fluxo A1 para a engenharia.','Registre em LACUNAS-DS o que faltou no design system neste fluxo.','Planeje um piloto do 80/20 para o fluxo W2 e as métricas que vamos medir.'];
+const ab=$('#asks');ab.innerHTML=asks.map((t,i)=>`<button id="ask-${i}" data-i="${i}">${t}</button>`).join('');
+ab.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(asks[+b.dataset.i]);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1500)}catch(err){}});
 // copiar skill
 $('#cpy').addEventListener('click',async()=>{const m=$('#cpyMsg');try{await navigator.clipboard.writeText($('#skillTxt').textContent);m.textContent='Copiado.'}catch(e){m.textContent='Não deu para copiar aqui. Abra o texto e selecione.'}});
 }

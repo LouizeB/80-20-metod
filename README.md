@@ -14,6 +14,12 @@ Abra `index.html` no navegador.
 
 Importe o repositório na Vercel (framework: Other, sem build command). A raiz é servida como site estático.
 
-## Skill
+## Aplicar o método
 
-A pasta `skill/` tem a skill `atlas-cientifico-animado` (`.skill`, `SKILL.md`, `prompt-atlas.md` e o exemplo HTML) para usar em Claude, Claude Code, Cursor, ChatGPT, Gemini, Copilot e outros agentes.
+A pasta `metodo/` tem a skill de trabalho `metodo-8020`: ela ensina a IA a montar telas com os componentes do seu design system, fazer todos os estados, separar o que é da engenharia e fechar a entrega.
+
+- `metodo/metodo-8020.skill`: pacote para Claude e Claude Code
+- `metodo/metodo-8020-instrucoes.md`: tudo num arquivo, para AGENTS.md, Cursor, Copilot, ChatGPT ou Gemini
+- `metodo/metodo-8020/templates/`: CONTRATO-80, HANDOFF, MAPA-DE-TELAS, LACUNAS-DS, DECISOES
+
+`extras/atlas-skill/` guarda a skill que gera páginas no estilo deste atlas.
