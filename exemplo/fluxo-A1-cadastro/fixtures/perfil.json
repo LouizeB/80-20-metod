@@ -1,0 +1,7 @@
+{
+  "_comentario": "Dados de exemplo no formato esperado de GET /perfil. A engenharia troca este arquivo pela chamada real.",
+  "nome": "Ana Souza",
+  "email": "",
+  "telefone": "51 99999-0000",
+  "aceitouTermos": false
+}
