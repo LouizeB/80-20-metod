@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método 80/20 animado</title>
+<meta name="claude:search" content="Atlas científico e anatômico, animado, do método 80/20 de design em código: o design entrega 80% da tela já em código com o design system e a engenharia completa os 20%. Organizado em seis partes com figuras numeradas, desenhos de linha, eixos, planos em perspectiva e cores por categoria, com modo claro e escuro e um apêndice para baixar a skill e usá-la em outras ferramentas de IA. O leitor liga camadas, troca estados com controle de velocidade e acompanha diagramas em loop.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('t8020')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fafaf7;--band:#f0f0ec;--plate:#fff;--ink:#141414;--ink2:#3a3a3a;--soft:#6c6c68;--line:#d6d6d0;--bone:#ececea;--st:#5e5e5a;--ld:#141414;--sk1:#e2e2de;--sk2:#cacac5;--mute:#c9c9c4;--g:#8bbf6a;--b:#5b6fd6;--r:#c96a5c;--o:#d9b45a;--l:#c58cc4;--gT:#e6f2dd;--bT:#e3e7fa;--mono:'IBM Plex Mono',ui-monospace,monospace;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#101010;--band:#171717;--plate:#1d1d1d;--ink:#ededea;--ink2:#cfcfca;--soft:#9a9a95;--line:#333331;--bone:#2b2b2a;--st:#959590;--ld:#d8d8d3;--sk1:#2e2e2d;--sk2:#454543;--mute:#555552;--gT:#26321f;--bT:#232843}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--mono);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+svg text{font-family:var(--mono)}
+.lb{font-size:11.5px;fill:var(--ink)}.en{font-size:9.5px;fill:var(--soft)}.ld{stroke:var(--ld);stroke-width:.8}.dash{stroke:var(--ld);stroke-width:.8;stroke-dasharray:3 4;fill:none}
+.bn{fill:var(--bone);stroke:var(--st);stroke-width:1.2}
+.fx{opacity:0;transition:opacity .6s}.fx.on{opacity:1}
+.dw{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.4s ease}.dw.on{stroke-dashoffset:0}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding-block:var(--s3)}
+.top .brand{font:600 14px var(--mono)}
+.tbtn{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--plate);font:500 14px var(--mono)}
+.hero{padding-block:var(--s4) var(--s6)}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero h1 .c{display:inline-block;width:.55em;border-bottom:.09em solid currentColor;margin-left:.08em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{font:400 clamp(16px,1.6vw,19px)/1.5 var(--mono);color:var(--ink2);max-width:58ch;margin:var(--s2) 0 0}
+.fig{margin-top:var(--s4)}
+.fig svg{display:block;width:100%;max-width:1120px;min-width:760px;height:auto}
+.fig .cap{font:13px/1.5 var(--mono);color:var(--soft);margin-top:var(--s1);max-width:80ch}
+.pl3 text{font-size:13px}
+.pl3 .t{font-weight:700;font-size:15px}
+.pl3 .w{font-size:11.5px}
+</style>
+<div class="wrap top"><span class="brand">atlas_80/20</span><button id="theme" class="tbtn" aria-pressed="false">Modo escuro</button></div>
+
+<header class="wrap hero">
+  <h1>método 80/20<span class="c"></span></h1>
+  <p class="lead">da imagem ao produto. como uma tela é construída uma vez só: o design entrega 80% já em código, montada com o design system, e a engenharia faz os 20% que só ela sabe fazer.</p>
+  <div class="fig scroll">
+    <svg viewBox="0 0 900 500" class="pl3" id="hero" aria-label="Diagrama: três camadas da tela em perspectiva, da superfície ao funcionamento"></svg>
+  </div>
+  <p class="fig cap" style="margin-top:8px">(role para o lado no celular) fig. 0 — as três camadas de uma tela. no 80/20, o design entrega superfície e estrutura (verde); a engenharia, o funcionamento (azul).</p>
+</header>
+
+<style>
+.idx{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--line)}
+.idx .wrap{display:flex;gap:4px;padding-block:8px}
+.idx a{font:500 13.5px var(--mono);color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.idx a:hover{background:var(--band)}
+@media(max-width:900px){.idx{position:static}}
+</style>
+<nav class="idx"><div class="wrap scroll">
+  <a href="#ler">como ler</a><a href="#parte1">1. o problema</a><a href="#parte2">2. o método</a><a href="#parte3">3. o design system</a><a href="#parte4">4. na prática</a><a href="#parte5">5. pessoas</a><a href="#parte6">6. adoção</a><a href="#use">usar a skill</a>
+</div></nav>
+
+<style>
+.ch{margin:var(--s8) auto 0;background:var(--band);border-radius:12px;padding:var(--s6) clamp(16px,3vw,40px)}
+.ch>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s2) var(--s6);align-items:end;margin-bottom:var(--s4);padding-bottom:var(--s3);border-bottom:1.5px solid var(--ink)}
+.ch .n{font:500 13px var(--mono);color:var(--soft);display:block;margin-bottom:var(--s1)}
+.ch h2{font-size:clamp(28px,3.4vw,40px)}
+.ch>header p{margin:0;font-size:16.5px;color:var(--ink2);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:start}
+.pl{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:var(--s3) var(--s3) var(--s2);display:flex;flex-direction:column}
+.pl .fn{font:500 12px var(--mono);color:var(--soft);margin-bottom:var(--s1)}
+.pl h3{font-size:20px}
+.pl .en2{font:13px var(--mono);color:var(--soft);margin-top:4px}
+.pl .lead{font-size:15px;line-height:1.55;color:var(--ink2);margin:var(--s2) 0 var(--s3)}
+.pl svg{width:100%;height:auto;display:block;margin-bottom:var(--s2)}
+#segs .lb{font-size:10px}#segs .en{font-size:8.5px}
+.pl .cap{font:12.5px/1.5 var(--mono);color:var(--soft);margin:0;padding-top:var(--s1);border-top:1px dashed var(--line)}
+.pl .cap b{color:var(--ink);font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--mono);margin-top:var(--s1);color:var(--ink2)}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.wide{grid-column:span 2}.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s2)}
+#isoT{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#isoT button{justify-content:flex-start;font-size:12px}#isoT small{display:none}
+.chips button{min-height:40px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--plate);font:13px var(--mono);display:flex;align-items:center;gap:6px}
+.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);opacity:.25}
+.chips button[aria-pressed=true]{border-color:var(--ink)}.chips button[aria-pressed=true]::before{opacity:1}
+.chips small{color:var(--soft);font-size:11px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ch>header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.ch{border-radius:0;margin-inline:calc(-1*clamp(16px,3vw,40px))}}
+</style>
+
+<main class="wrap">
+
+<!-- COMO LER -->
+<section class="ch" id="ler">
+  <header><div><span class="n">antes de começar</span><h2>como ler este atlas</h2></div>
+  <p>As pranchas seguem regras da Gestalt para que o olho agrupe antes de ler. Cada figura tem número, título, legenda em inglês, uma explicação curta e uma nota “repare” que diz onde olhar.</p></header>
+  <div class="grid" id="gestalt"></div>
+</section>
+
+<!-- PARTE 1 -->
+<section class="ch" id="parte1">
+  <header><div><span class="n">parte 1</span><h2>o problema</h2></div>
+  <p>Hoje o design entrega uma imagem, e a engenharia reconstrói essa imagem em código. Specs, plugins e reuniões ajudam, mas enquanto a entrega for um desenho, alguém vai refazer a tela do zero.</p></header>
+  <div class="grid">
+    <article class="pl" id="f11"><span class="fn">fig. 1.1</span><h3>A passagem tradicional</h3><div class="en2">Traditional handoff</div>
+      <p class="lead">O desenho viaja do design para a engenharia por specs, inspeção e reuniões. No caminho, parte da informação cai.</p>
+      <svg viewBox="0 0 400 250" aria-label="Esteira entre design e engenharia com itens se perdendo">
+        <rect class="bn" x="14" y="62" width="84" height="120" rx="8"/><text class="lb" x="56" y="54" text-anchor="middle">design</text>
+        <rect x="28" y="80" width="56" height="12" rx="3" fill="var(--o)"/><rect x="28" y="100" width="56" height="18" rx="4" fill="var(--r)"/><rect x="28" y="126" width="56" height="18" rx="4" fill="var(--l)"/><rect x="28" y="152" width="56" height="16" rx="8" fill="var(--r)"/>
+        <rect class="bn" x="302" y="62" width="84" height="120" rx="8"/><text class="lb" x="344" y="54" text-anchor="middle">engenharia</text>
+        <rect x="316" y="80" width="40" height="12" rx="1" fill="var(--mute)"/><rect x="316" y="100" width="56" height="18" rx="2" fill="var(--mute)"/><rect x="316" y="152" width="50" height="16" rx="2" fill="var(--st)"/>
+        <line x1="98" y1="122" x2="302" y2="122" stroke="var(--ld)" stroke-width="1.4"/>
+        <g class="mv" style="animation-delay:0s"><rect x="100" y="112" width="18" height="18" rx="4" fill="var(--r)"/></g>
+        <g class="lost" style="animation-delay:1.2s"><rect x="100" y="112" width="18" height="18" rx="4" fill="var(--l)"/></g>
+        <g class="mv" style="animation-delay:2.4s"><rect x="100" y="112" width="18" height="18" rx="9" fill="var(--r)"/></g>
+        <g class="lost" style="animation-delay:3.6s"><rect x="100" y="112" width="18" height="18" rx="4" fill="var(--o)"/></g>
+        <text class="en" x="150" y="104" text-anchor="middle">spec</text><text class="en" x="200" y="104" text-anchor="middle">inspeção</text><text class="en" x="250" y="104" text-anchor="middle">reunião</text>
+        <path class="dash" d="M200 150v40"/><text class="lb" x="200" y="208" text-anchor="middle">o que se perde no caminho</text><text class="en" x="200" y="220" text-anchor="middle">estados, tokens, intenção</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> o que chega à direita é cinza. A engenharia recebe a forma, não as peças.</p></article>
+
+    <article class="pl" id="f12"><span class="fn">fig. 1.2</span><h3>Três perdas típicas</h3><div class="en2">Where translation loses</div>
+      <p class="lead">Quando a tela chega em produção, quase sempre tem algo fora do lugar. Estas são as três diferenças mais comuns.</p>
+      <svg viewBox="0 0 400 250" aria-label="Três lupas mostrando diferenças">
+        <g class="fx" data-s="1"><circle cx="70" cy="100" r="54" fill="var(--plate)" stroke="var(--ld)" stroke-width="1.4"/><line x1="108" y1="138" x2="124" y2="154" stroke="var(--ld)" stroke-width="5" stroke-linecap="round"/>
+          <rect x="34" y="74" width="72" height="12" rx="3" fill="var(--r)"/><rect x="34" y="94" width="72" height="12" rx="3" fill="var(--r)"/><rect x="34" y="118" width="72" height="12" rx="3" fill="none" stroke="var(--r)" stroke-dasharray="3 2"/><path d="M114 106v12" stroke="var(--l)" stroke-width="2"/>
+          <text class="lb" x="70" y="186" text-anchor="middle">espaçamento</text><text class="en" x="70" y="198" text-anchor="middle">8px virou 13px</text></g>
+        <g class="fx" data-s="2"><circle cx="200" cy="100" r="54" fill="var(--plate)" stroke="var(--ld)" stroke-width="1.4"/><line x1="238" y1="138" x2="254" y2="154" stroke="var(--ld)" stroke-width="5" stroke-linecap="round"/>
+          <rect x="164" y="86" width="72" height="26" rx="6" fill="none" stroke="var(--st)" stroke-width="1.4"/><text x="200" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="var(--l)">?</text>
+          <text class="lb" x="200" y="186" text-anchor="middle">estado esquecido</text><text class="en" x="200" y="198" text-anchor="middle">sem desenho</text></g>
+        <g class="fx" data-s="3"><circle cx="330" cy="100" r="54" fill="var(--plate)" stroke="var(--ld)" stroke-width="1.4"/><line x1="368" y1="138" x2="384" y2="154" stroke="var(--ld)" stroke-width="5" stroke-linecap="round"/>
+          <rect x="294" y="78" width="72" height="20" rx="10" fill="var(--r)"/><rect x="296" y="106" width="70" height="20" rx="3" fill="var(--st)"/>
+          <text class="lb" x="330" y="186" text-anchor="middle">botão feito à mão</text><text class="en" x="330" y="198" text-anchor="middle">não é do DS</text></g>
+        <text class="en" x="200" y="236" text-anchor="middle">cima: o que foi pensado · baixo: o que foi entregue</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> cada lupa compara o pensado (cima) com o entregue (baixo).</p></article>
+
+    <article class="pl" id="f13"><span class="fn">fig. 1.3</span><h3>A tela que nasce duas vezes</h3><div class="en2">The screen built twice</div>
+      <p class="lead">Na conta final, o design faz a tela inteira, a engenharia faz a tela inteira de novo, e o resultado ainda sai diferente.</p>
+      <svg viewBox="0 0 400 250" aria-label="Duas construções contra uma">
+        <defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mute)" stroke-width="2"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ld)"/></marker></defs>
+        <text class="lb" x="10" y="16" font-weight="600">hoje: 2 construções</text>
+        <g class="fx" data-s="1"><rect x="40" y="28" width="58" height="92" rx="9" fill="url(#ht)" stroke="var(--st)" stroke-dasharray="4 3"/><text class="en" x="69" y="134" text-anchor="middle">desenho</text></g>
+        <g class="fx" data-s="2"><path d="M110 74h56" stroke="var(--ld)" stroke-width="1.4" marker-end="url(#ar)"/><text class="en" x="138" y="66" text-anchor="middle">tradução</text></g>
+        <g class="fx" data-s="3"><rect class="bn" x="178" y="28" width="58" height="92" rx="9"/><rect x="188" y="42" width="30" height="7" fill="var(--mute)"/><rect x="194" y="58" width="36" height="11" rx="2" fill="var(--mute)"/><rect x="188" y="76" width="40" height="11" rx="2" fill="var(--mute)"/><rect x="190" y="102" width="36" height="11" rx="2" fill="var(--st)"/><text class="en" x="207" y="134" text-anchor="middle">código refeito</text></g>
+        <g class="fx" data-s="4"><circle cx="212" cy="63" r="13" fill="none" stroke="var(--r)" stroke-dasharray="3 2" stroke-width="1.5"/><line class="ld" x1="225" y1="63" x2="262" y2="63"/><text class="lb" x="266" y="61">divergência</text></g>
+        <line x1="10" y1="152" x2="390" y2="152" stroke="var(--line)"/>
+        <text class="lb" x="10" y="172" font-weight="600">80/20: 1 construção</text>
+        <g class="fx" data-s="5"><rect class="bn" x="40" y="182" width="50" height="62" rx="8"/><rect x="47" y="192" width="24" height="5" fill="var(--o)"/><rect x="47" y="203" width="36" height="9" rx="2" fill="var(--r)"/><rect x="47" y="217" width="36" height="9" rx="2" fill="var(--l)"/><rect x="47" y="232" width="36" height="8" rx="4" fill="var(--r)"/></g>
+        <g class="fx" data-s="6"><text x="112" y="218" font-size="18" fill="var(--ld)" text-anchor="middle">+</text><rect x="130" y="200" width="26" height="22" rx="4" fill="var(--b)"/><text class="en" x="143" y="236" text-anchor="middle">20%</text><text class="lb" x="176" y="210">mesma tela, completada</text><text class="en" x="176" y="222">ninguém refaz nada</text></g>
+      </svg>
+      <p class="cap"><b>Repare:</b> em cima, duas telas diferentes; embaixo, uma tela só que recebe a parte azul.</p></article>
+  </div>
+</section>
+
+<!-- PARTE 2 -->
+<section class="ch" id="parte2">
+  <header><div><span class="n">parte 2</span><h2>o método</h2></div>
+  <p>Cada tela é construída uma vez. O que muda é quem faz cada parte. Os números dizem quem faz o quê na mesma tela, e não têm relação com o princípio de Pareto.</p></header>
+  <div class="grid">
+    <article class="pl" id="f21"><span class="fn">fig. 2.1</span><h3>Divisão 80/20</h3><div class="en2">The 80/20 split</div>
+      <p class="lead">Dez partes de uma tela. Oito ficam com o design, entregues em código. Duas ficam com a engenharia.</p>
+      <svg viewBox="0 0 400 260" aria-label="Dez segmentos: oito de design e dois de engenharia" id="segs"></svg>
+      <p class="cap"><b>Repare:</b> as chaves embaixo agrupam por dono; as cores repetem a legenda do atlas.</p></article>
+
+    <article class="pl" id="f22"><span class="fn">fig. 2.2</span><h3>Anatomia de uma tela</h3><div class="en2">Anatomy of a screen</div>
+      <p class="lead">Uma tela do 80/20 já nasce feita de peças reais do design system. Cada parte tem nome, função e dono.</p>
+      <svg viewBox="0 0 400 290" aria-label="Tela com partes rotuladas">
+        <rect class="bn" x="145" y="14" width="120" height="262" rx="18"/><line x1="190" y1="28" x2="220" y2="28" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>
+        <rect class="bn" x="160" y="46" width="66" height="12" rx="3"/><rect class="fx" data-s="1" x="160" y="46" width="66" height="12" rx="3" fill="var(--o)"/>
+        <rect class="bn" x="160" y="74" width="90" height="26" rx="7"/><rect class="fx" data-s="2" x="160" y="74" width="90" height="26" rx="7" fill="var(--r)"/>
+        <rect class="bn" x="160" y="110" width="90" height="26" rx="7"/><rect class="fx" data-s="3" x="160" y="110" width="90" height="26" rx="7" fill="var(--l)"/>
+        <rect class="bn" x="160" y="146" width="90" height="34" rx="7"/><rect class="fx" data-s="5" x="160" y="146" width="90" height="34" rx="7" fill="var(--b)"/>
+        <rect class="bn" x="160" y="236" width="90" height="26" rx="13"/><rect class="fx" data-s="4" x="160" y="236" width="90" height="26" rx="13" fill="var(--r)"/>
+        <line class="ld" x1="160" y1="52" x2="96" y2="52"/><text class="lb" x="92" y="50" text-anchor="end">título</text><text class="en" x="92" y="61" text-anchor="end">token tipo</text>
+        <line class="ld" x1="160" y1="87" x2="96" y2="87"/><text class="lb" x="92" y="85" text-anchor="end">campo</text><text class="en" x="92" y="96" text-anchor="end">text field</text>
+        <line class="ld" x1="250" y1="123" x2="292" y2="123"/><text class="lb" x="296" y="121">erro</text><text class="en" x="296" y="132">error state</text>
+        <line class="ld" x1="250" y1="163" x2="292" y2="163"/><text class="lb" x="296" y="161">dados</text><text class="en" x="296" y="172">via API</text>
+        <line class="ld" x1="160" y1="249" x2="96" y2="249"/><text class="lb" x="92" y="247" text-anchor="end">botão</text><text class="en" x="92" y="258" text-anchor="end">primary</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> só a peça azul depende da engenharia; o resto já vem do sistema.</p></article>
+
+    <article class="pl" id="f23"><span class="fn">fig. 2.3</span><h3>Corte: front e back do front-end</h3><div class="en2">Cross-section</div>
+      <p class="lead">Brad Frost separa o front do front-end (como a interface aparece e se comporta) do back do front-end (dados e lógica). No 80/20, o designer fica com a camada de cima.</p>
+      <svg viewBox="0 0 400 260" aria-label="Corte em duas camadas com dados subindo">
+        <rect x="20" y="30" width="300" height="86" rx="6" fill="var(--gT)" stroke="var(--g)" stroke-width="1.4"/>
+        <rect x="40" y="52" width="70" height="14" rx="3" fill="var(--o)"/><rect x="40" y="76" width="110" height="22" rx="6" fill="var(--r)"/><rect x="170" y="76" width="70" height="22" rx="11" fill="var(--r)"/><rect x="256" y="52" width="48" height="46" rx="6" fill="var(--l)"/>
+        <rect x="20" y="150" width="300" height="80" rx="6" fill="var(--bT)" stroke="var(--b)" stroke-width="1.4"/>
+        <g font-family="var(--mono)"><rect x="40" y="172" width="70" height="36" rx="4" fill="var(--plate)" stroke="var(--b)"/><text class="en" x="75" y="194" text-anchor="middle">API</text><rect x="135" y="172" width="70" height="36" rx="4" fill="var(--plate)" stroke="var(--b)"/><text class="en" x="170" y="194" text-anchor="middle">regras</text><rect x="230" y="172" width="70" height="36" rx="4" fill="var(--plate)" stroke="var(--b)"/><text class="en" x="265" y="194" text-anchor="middle">testes</text></g>
+        <path class="flow" d="M75 172V98"/><path class="flow" d="M170 172V98" style="animation-delay:.5s"/><path class="flow" d="M265 172V98" style="animation-delay:1s"/>
+        <line class="ld" x1="320" y1="72" x2="334" y2="72"/><text class="lb" x="338" y="70">front</text><text class="en" x="338" y="81">design 80%</text>
+        <line class="ld" x1="320" y1="190" x2="334" y2="190"/><text class="lb" x="338" y="188">back</text><text class="en" x="338" y="199">eng. 20%</text>
+        <text class="en" x="170" y="250" text-anchor="middle">os dados sobem e preenchem a tela que já existe</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as linhas tracejadas em movimento são os dados que a engenharia liga.</p></article>
+  </div>
+</section>
+
+<!-- PARTE 3 -->
+<section class="ch" id="parte3">
+  <header><div><span class="n">parte 3</span><h2>o design system no centro</h2></div>
+  <p>Nada disso funciona se o design system existir só como biblioteca de desenho. Ele precisa estar em código, com componentes publicados, tokens e documentação. É o material de construção das duas equipes.</p></header>
+  <div class="grid">
+    <article class="pl" id="f31"><span class="fn">fig. 3.1</span><h3>Do token à tela</h3><div class="en2">From token to screen</div>
+      <p class="lead">Tokens viram componentes, componentes viram padrões, padrões viram telas. Cada nível é feito do anterior.</p>
+      <svg viewBox="0 24 400 214" aria-label="Quatro níveis de construção">
+        <g class="fx" data-s="1"><circle cx="36" cy="80" r="9" fill="var(--o)"/><circle cx="60" cy="80" r="9" fill="var(--r)"/><circle cx="36" cy="104" r="9" fill="var(--g)"/><circle cx="60" cy="104" r="9" fill="var(--b)"/><text x="48" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Aa</text><text class="lb" x="48" y="180" text-anchor="middle">tokens</text><text class="en" x="48" y="192" text-anchor="middle">cor, tipo, espaço</text></g>
+        <g class="fx" data-s="2"><path d="M80 100h18" stroke="var(--ld)" marker-end="url(#ar)"/><rect x="108" y="74" width="72" height="20" rx="10" fill="var(--r)"/><rect x="108" y="102" width="72" height="22" rx="5" fill="none" stroke="var(--r)" stroke-width="1.6"/><text class="lb" x="144" y="180" text-anchor="middle">componentes</text><text class="en" x="144" y="192" text-anchor="middle">botão, campo</text></g>
+        <g class="fx" data-s="3"><path d="M188 100h18" stroke="var(--ld)" marker-end="url(#ar)"/><rect x="214" y="62" width="76" height="76" rx="6" fill="none" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="222" y="72" width="60" height="14" rx="3" fill="none" stroke="var(--r)"/><rect x="222" y="92" width="60" height="14" rx="3" fill="none" stroke="var(--r)"/><rect x="222" y="114" width="60" height="14" rx="7" fill="var(--r)"/><text class="lb" x="252" y="180" text-anchor="middle">padrões</text><text class="en" x="252" y="192" text-anchor="middle">formulário</text></g>
+        <g class="fx" data-s="4"><path d="M296 100h18" stroke="var(--ld)" marker-end="url(#ar)"/><rect class="bn" x="322" y="40" width="62" height="118" rx="10"/><rect x="330" y="56" width="30" height="6" fill="var(--o)"/><rect x="330" y="70" width="46" height="48" rx="4" fill="none" stroke="var(--g)" stroke-dasharray="3 2"/><rect x="334" y="76" width="38" height="8" rx="2" fill="var(--r)"/><rect x="334" y="90" width="38" height="8" rx="2" fill="var(--r)"/><rect x="334" y="104" width="38" height="8" rx="4" fill="var(--r)"/><text class="lb" x="353" y="180" text-anchor="middle">tela</text><text class="en" x="353" y="192" text-anchor="middle">screen</text></g>
+        <path class="dash" d="M20 212h360"/><text class="en" x="200" y="230" text-anchor="middle">muda um token → muda em todos os níveis</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as mesmas cores atravessam os quatro níveis. É a mesma matéria.</p></article>
+
+    <article class="pl" id="f32"><span class="fn">fig. 3.2</span><h3>Origem e inserção</h3><div class="en2">Origin and insertion</div>
+      <p class="lead">Como um músculo, o componente tem origem no design system em código e se insere na tela. Mudou na origem, muda em todas as telas.</p>
+      <svg viewBox="0 0 400 260" aria-label="Componentes saindo do design system e entrando na tela">
+        <rect class="bn" x="18" y="40" width="130" height="190" rx="10"/>
+        <rect x="34" y="62" width="98" height="22" rx="11" fill="var(--r)"/><rect x="34" y="104" width="98" height="24" rx="6" fill="var(--r)" opacity=".8"/><rect x="34" y="148" width="98" height="56" rx="8" fill="var(--r)" opacity=".6"/>
+        <rect class="bn" x="250" y="30" width="118" height="210" rx="16"/>
+        <rect x="264" y="60" width="90" height="24" rx="6" fill="var(--r)" opacity=".8"/><rect x="264" y="96" width="90" height="56" rx="8" fill="var(--r)" opacity=".6"/><rect x="264" y="204" width="90" height="22" rx="11" fill="var(--r)"/>
+        <path class="dw" data-s="1" d="M132 73C200 73 200 215 264 215" fill="none" stroke="var(--r)" stroke-width="2"/>
+        <path class="dw" data-s="2" d="M132 116C200 116 200 72 264 72" fill="none" stroke="var(--r)" stroke-width="2"/>
+        <path class="dw" data-s="3" d="M132 176C200 176 200 124 264 124" fill="none" stroke="var(--r)" stroke-width="2"/>
+        <rect x="18" y="12" width="56" height="18" rx="3" fill="var(--b)"/><text x="46" y="25" font-size="10.5" fill="#fff" text-anchor="middle">origem</text>
+        <rect x="250" y="246" width="64" height="14" rx="3" fill="var(--g)"/><text x="282" y="257" font-size="10" fill="#fff" text-anchor="middle">inserção</text>
+        <text class="en" x="83" y="246" text-anchor="middle">DS em código</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as linhas cruzam. A ordem na biblioteca não precisa ser a ordem na tela.</p></article>
+
+    <article class="pl" id="f33"><span class="fn">fig. 3.3</span><h3>Camadas da tela</h3><div class="en2">Exploded layers</div>
+      <p class="lead">Ligue e desligue cada camada. As de design já chegam prontas; as de engenharia entram por cima, sem desmontar nada.</p>
+      <svg viewBox="0 0 400 236" aria-label="Vista explodida das camadas" id="iso"></svg>
+      <div class="chips" id="isoT"></div>
+      <p class="cap"><b>Repare:</b> as camadas de baixo sustentam as de cima, como numa vista explodida.</p></article>
+  </div>
+</section>
+
+<!-- PARTE 4 -->
+<section class="ch" id="parte4">
+  <header><div><span class="n">parte 4</span><h2>na prática</h2></div>
+  <p>Em código, a tela se comporta como o produto. Isso traz os estados para dentro do design, muda a forma de pedir ajustes e coloca uma condição simples para escolher ferramentas e IA.</p></header>
+  <div class="grid">
+    <article class="pl wide" id="f41"><span class="fn">fig. 4.1</span><h3>Estados da tela</h3><div class="en2">Screen states · ciclo</div>
+      <p class="lead">O estado que ninguém desenhava agora vem junto: vazio, carregando, erro e sucesso. Quem testa algo que se comporta como o produto dá feedback sobre o produto.</p>
+      <svg viewBox="0 0 800 240" aria-label="Quatro estados da mesma tela em ciclo" id="sts">
+        <path class="dash" d="M160 100h80M360 100h80M560 100h80"/><path class="dash" d="M700 200v18H100v-18"/>
+        <g data-i="0"><rect class="bn fr" x="40" y="14" width="120" height="170" rx="14"/><circle cx="100" cy="86" r="22" fill="none" stroke="var(--st)" stroke-dasharray="4 3"/><rect x="66" y="122" width="68" height="6" rx="3" fill="var(--mute)"/><rect x="76" y="134" width="48" height="6" rx="3" fill="var(--mute)"/><text class="lb" x="100" y="204" text-anchor="middle">vazio</text></g>
+        <g data-i="1"><rect class="bn fr" x="240" y="14" width="120" height="170" rx="14"/><rect class="sk" x="254" y="40" width="92" height="24" rx="6"/><rect class="sk" x="254" y="72" width="92" height="24" rx="6"/><rect class="sk" x="254" y="104" width="92" height="24" rx="6"/><rect class="sk" x="254" y="136" width="92" height="24" rx="6"/><text class="lb" x="300" y="204" text-anchor="middle">carregando</text></g>
+        <g data-i="2"><rect class="bn fr" x="440" y="14" width="120" height="170" rx="14"/><circle cx="500" cy="78" r="20" fill="var(--l)"/><text x="500" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">!</text><rect x="466" y="110" width="68" height="6" rx="3" fill="var(--mute)"/><rect x="470" y="138" width="60" height="18" rx="9" fill="var(--r)"/><text class="lb" x="500" y="204" text-anchor="middle">erro</text></g>
+        <g data-i="3"><rect class="bn fr" x="640" y="14" width="120" height="170" rx="14"/><rect x="654" y="40" width="92" height="24" rx="6" fill="var(--r)" opacity=".85"/><rect x="654" y="72" width="92" height="24" rx="6" fill="var(--r)" opacity=".85"/><rect x="654" y="104" width="92" height="24" rx="6" fill="var(--r)" opacity=".85"/><rect x="654" y="136" width="92" height="24" rx="6" fill="var(--b)" opacity=".85"/><text class="lb" x="700" y="204" text-anchor="middle">sucesso</text></g>
+      </svg>
+      <div class="chips" id="stC"><button id="stP" aria-pressed="true" style="--c:var(--ink)">Pausar</button></div>
+      <p class="cap" id="stCap"></p></article>
+
+    <article class="pl" id="f42"><span class="fn">fig. 4.2</span><h3>Um código para cada tela</h3><div class="en2">Screen IDs by channel</div>
+      <p class="lead">Um produto passa fácil de cem telas. Com fluxos e prefixo por canal (A app, W site, E e-mail), os pedidos ficam precisos.</p>
+      <svg viewBox="0 0 400 260" aria-label="Árvore de IDs de tela" id="tree"></svg>
+      <p class="cap"><b>Repare:</b> “A1.4” acende na árvore. É claro para o time e para a IA.</p></article>
+
+    <article class="pl" id="f43"><span class="fn">fig. 4.3</span><h3>IA com e sem contexto</h3><div class="en2">AI with and without context</div>
+      <p class="lead">A IA acelera a montagem, mas só acerta quando conhece os componentes, os tokens e os padrões. Sem esse contexto, sai uma interface bonita e genérica.</p>
+      <svg viewBox="0 0 400 250" aria-label="Duas telas geradas por IA">
+        <rect class="bn" x="40" y="14" width="120" height="196" rx="16"/>
+        <rect x="54" y="34" width="56" height="10" rx="2" fill="var(--o)"/><rect x="54" y="56" width="92" height="24" rx="7" fill="var(--r)"/><rect x="54" y="88" width="92" height="24" rx="7" fill="var(--r)"/><rect x="54" y="120" width="92" height="40" rx="8" fill="var(--g)" opacity=".75"/><rect x="54" y="178" width="92" height="22" rx="11" fill="var(--r)"/>
+        <rect class="bn" x="240" y="14" width="120" height="196" rx="16"/>
+        <g fill="none" stroke="var(--st)" stroke-dasharray="3 3" class="wob"><rect x="252" y="32" width="76" height="14" rx="1"/><rect x="258" y="56" width="88" height="22" rx="2"/><rect x="252" y="86" width="80" height="22" rx="11"/><ellipse cx="300" cy="140" rx="42" ry="20"/><rect x="262" y="178" width="70" height="22" rx="3"/></g>
+        <text class="lb" x="100" y="232" text-anchor="middle">com contexto</text><text class="en" x="100" y="244" text-anchor="middle">no sistema</text>
+        <text class="lb" x="300" y="232" text-anchor="middle">sem contexto</text><text class="en" x="300" y="244" text-anchor="middle">genérica, fora do sistema</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> à direita as formas oscilam: não há regra que as segure.</p></article>
+
+    <article class="pl" id="f44"><span class="fn">fig. 4.4</span><h3>Qualquer ferramenta, uma condição</h3><div class="en2">Any tool, one condition</div>
+      <p class="lead">O 80/20 roda em kit de protótipo, Storybook, ferramenta própria, IA ou editor de código. A pergunta que decide: a tela usa os componentes de produção?</p>
+      <svg viewBox="0 0 400 230" aria-label="Trabalho restante da engenharia em cada caso">
+        <text class="lb" x="14" y="30" font-weight="600">sim, componentes de produção</text>
+        <rect x="14" y="42" width="372" height="22" rx="4" class="bn"/><rect class="grow" x="14" y="42" width="74" height="22" rx="4" fill="var(--b)"/>
+        <text class="en" x="14" y="80">engenharia completa: 20%</text>
+        <text class="lb" x="14" y="132" font-weight="600">não, componentes “parecidos”</text>
+        <rect x="14" y="144" width="372" height="22" rx="4" class="bn"/><rect class="grow" x="14" y="144" width="372" height="22" rx="4" fill="var(--r)"/>
+        <text class="en" x="14" y="182">engenharia refaz: 100%</text>
+        <text class="en" x="14" y="214">o desenho só mudou de lugar</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as duas barras têm a mesma régua; só muda o quanto falta.</p></article>
+
+    <article class="pl" id="f45"><span class="fn">fig. 4.5</span><h3>Acessibilidade herdada</h3><div class="en2">Inherited accessibility</div>
+      <p class="lead">Quando a tela usa o componente do sistema, ela herda o que ele já resolve: rótulo, contraste, foco visível e teclado.</p>
+      <svg viewBox="0 0 400 250" aria-label="Um componente acessível passando suas qualidades para três telas">
+        <rect x="40" y="96" width="130" height="38" rx="19" fill="var(--r)"/><text x="105" y="120" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">Continuar</text>
+        <rect class="ring" x="32" y="88" width="146" height="54" rx="27" fill="none" stroke="var(--b)" stroke-width="2.5"/>
+        <line class="ld" x1="60" y1="96" x2="44" y2="40"/><text class="lb" x="14" y="32">rótulo</text>
+        <line class="ld" x1="140" y1="96" x2="156" y2="40"/><text class="lb" x="132" y="32">contraste</text>
+        <line class="ld" x1="60" y1="142" x2="44" y2="196"/><text class="lb" x="14" y="210">foco visível</text>
+        <line class="ld" x1="150" y1="142" x2="166" y2="196"/><text class="lb" x="140" y="210">teclado</text>
+        <g class="fx" data-s="1"><path d="M190 115C230 115 240 50 284 50" fill="none" stroke="var(--ld)" marker-end="url(#ar)"/><rect class="bn" x="290" y="26" width="76" height="46" rx="8"/><rect x="304" y="44" width="48" height="12" rx="6" fill="var(--r)"/></g>
+        <g class="fx" data-s="2"><path d="M190 115H284" fill="none" stroke="var(--ld)" marker-end="url(#ar)"/><rect class="bn" x="290" y="92" width="76" height="46" rx="8"/><rect x="304" y="110" width="48" height="12" rx="6" fill="var(--r)"/></g>
+        <g class="fx" data-s="3"><path d="M190 115C230 115 240 180 284 180" fill="none" stroke="var(--ld)" marker-end="url(#ar)"/><rect class="bn" x="290" y="158" width="76" height="46" rx="8"/><rect x="304" y="176" width="48" height="12" rx="6" fill="var(--r)"/></g>
+        <text class="en" x="328" y="226" text-anchor="middle">corrige 1 vez, vale em todas</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> o anel azul pulsando é o foco visível, já pronto no componente.</p></article>
+  </div>
+</section>
+
+<!-- PARTE 5 -->
+<section class="ch" id="parte5">
+  <header><div><span class="n">parte 5</span><h2>pessoas e organização</h2></div>
+  <p>Sem o arquivo de desenho, o time precisa de novos hábitos. E o designer precisa perder o medo de abrir o código, que é o que mais se escuta quando o método começa.</p></header>
+  <div class="grid">
+    <article class="pl" id="f51"><span class="fn">fig. 5.1</span><h3>O que muda para cada papel</h3><div class="en2">What changes per role</div>
+      <p class="lead">Design, engenharia e produto trabalham sobre a mesma tela, cada um na sua parte.</p>
+      <svg viewBox="0 0 400 260" aria-label="Três papéis e o que muda para cada um">
+        <g class="fx" data-s="1"><circle cx="70" cy="56" r="26" fill="var(--g)"/><path d="M30 120a40 34 0 0 1 80 0z" fill="var(--g)"/><text class="lb" x="70" y="146" text-anchor="middle" font-weight="600">design</text><text class="en" x="70" y="162" text-anchor="middle">monta com</text><text class="en" x="70" y="174" text-anchor="middle">componentes reais;</text><text class="en" x="70" y="186" text-anchor="middle">lacunas do DS</text><text class="en" x="70" y="198" text-anchor="middle">aparecem na hora</text></g>
+        <g class="fx" data-s="2"><circle cx="200" cy="56" r="26" fill="var(--b)"/><path d="M160 120a40 34 0 0 1 80 0z" fill="var(--b)"/><text class="lb" x="200" y="146" text-anchor="middle" font-weight="600">engenharia</text><text class="en" x="200" y="162" text-anchor="middle">recebe uma tela</text><text class="en" x="200" y="174" text-anchor="middle">que já funciona;</text><text class="en" x="200" y="186" text-anchor="middle">foca em dados,</text><text class="en" x="200" y="198" text-anchor="middle">regras e performance</text></g>
+        <g class="fx" data-s="3"><circle cx="330" cy="56" r="26" fill="var(--o)"/><path d="M290 120a40 34 0 0 1 80 0z" fill="var(--o)"/><text class="lb" x="330" y="146" text-anchor="middle" font-weight="600">produto</text><text class="en" x="330" y="162" text-anchor="middle">protótipo é o</text><text class="en" x="330" y="174" text-anchor="middle">produto em estágio</text><text class="en" x="330" y="186" text-anchor="middle">inicial; testa com</text><text class="en" x="330" y="198" text-anchor="middle">algo real</text></g>
+        <rect x="20" y="222" width="360" height="26" rx="4" fill="none" stroke="var(--ld)" stroke-dasharray="4 3"/><text class="lb" x="200" y="239" text-anchor="middle">a mesma tela, uma fonte da verdade</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> o retângulo tracejado embaixo é a região comum que une os três.</p></article>
+
+    <article class="pl" id="f52"><span class="fn">fig. 5.2</span><h3>Fonte da verdade, com história</h3><div class="en2">Source of truth, with history</div>
+      <p class="lead">Duas fontes uma hora divergem. Guarde como as telas eram antes, as explorações e a decisão final. Testes podem avisar quando o produto se afasta do design.</p>
+      <svg viewBox="0 0 400 250" aria-label="Linha do tempo de versões">
+        <line x1="30" y1="120" x2="370" y2="120" stroke="var(--st)" stroke-width="3"/>
+        <g data-s="1" class="fx"><circle cx="60" cy="120" r="11" fill="var(--g)"/><text class="lb" x="60" y="152" text-anchor="middle">v1</text><text class="en" x="60" y="164" text-anchor="middle">antes</text></g>
+        <g data-s="2" class="fx"><path d="M150 120q20-60 60-60" fill="none" stroke="var(--st)" stroke-dasharray="4 3"/><path d="M150 120q20 60 60 60" fill="none" stroke="var(--st)" stroke-dasharray="4 3"/><circle cx="214" cy="60" r="8" fill="var(--mute)"/><circle cx="214" cy="180" r="8" fill="var(--mute)"/><text class="en" x="228" y="63">exploração A</text><text class="en" x="228" y="183">exploração B</text><circle cx="150" cy="120" r="11" fill="var(--g)"/><text class="lb" x="150" y="152" text-anchor="middle">v2</text></g>
+        <g data-s="3" class="fx"><circle cx="320" cy="120" r="14" fill="var(--r)"/><line class="ld" x1="320" y1="106" x2="320" y2="88"/><text class="lb" x="320" y="80" text-anchor="middle">decisão final</text><text class="en" x="320" y="152" text-anchor="middle">v3 · código</text></g>
+        <text class="en" x="30" y="226">fonte única: o código · histórico guardado</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as explorações ficam cinza e tracejadas; só a decisão ganha cor.</p></article>
+
+    <article class="pl" id="f53"><span class="fn">fig. 5.3</span><h3>Sem medo do código</h3><div class="en2">Not afraid of code</div>
+      <p class="lead">“E se eu quebrar alguma coisa?” Você não escreve o componente, você o usa. O governo britânico criou um kit de protótipo em código para que designers trabalhem assim.</p>
+      <svg viewBox="0 0 400 230" aria-label="Trecho de código com partes rotuladas">
+        <rect x="10" y="10" width="250" height="180" rx="8" fill="#171717" stroke="var(--line)"/>
+        <g font-family="var(--mono)" font-size="12" fill="#e9e9e6">
+          <text x="24" y="40" fill="#8a8a86">// montar, não escrever</text>
+          <text x="24" y="66"><tspan fill="var(--g)">&lt;Tela</tspan> id="A1.4"<tspan fill="var(--g)">&gt;</tspan></text>
+          <text x="36" y="92"><tspan fill="var(--r)">&lt;Titulo&gt;</tspan>Seus dados</text>
+          <text x="36" y="118"><tspan fill="var(--r)">&lt;Campo</tspan> <tspan fill="var(--l)">erro</tspan><tspan fill="var(--r)">/&gt;</tspan></text>
+          <text x="36" y="144"><tspan fill="var(--r)">&lt;Botao</tspan> tipo="primario"<tspan fill="var(--r)">/&gt;</tspan></text>
+          <text x="24" y="170"><tspan fill="var(--g)">&lt;/Tela&gt;</tspan></text>
+        </g>
+        <rect class="cur" x="88" y="160" width="7" height="13" fill="var(--g)"/>
+        <line class="ld" x1="150" y1="62" x2="276" y2="62"/><text class="lb" x="280" y="60">id da tela</text>
+        <line class="ld" x1="200" y1="114" x2="276" y2="114"/><text class="lb" x="280" y="112">estado pronto</text>
+        <line class="ld" x1="244" y1="140" x2="276" y2="160"/><text class="lb" x="280" y="160">componente</text><text class="en" x="280" y="172">do DS</text>
+        <text class="en" x="10" y="216">quatro linhas, nenhum componente novo</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as cores do código são as mesmas da legenda: componente, estado, tela.</p></article>
+  </div>
+</section>
+
+<!-- PARTE 6 -->
+<section class="ch" id="parte6">
+  <header><div><span class="n">parte 6</span><h2>adoção</h2></div>
+  <p>Não é preciso mudar a operação inteira de uma vez. O método se espalha por fluxo, não por decreto, e tem armadilhas conhecidas que valem observar antes.</p></header>
+  <div class="grid">
+    <article class="pl" id="f61"><span class="fn">fig. 6.1</span><h3>O que precisa existir</h3><div class="en2">What must exist, in order</div>
+      <p class="lead">Como ossos e articulações: cada parte só se move se a anterior estiver no lugar. O design system é a base.</p>
+      <svg viewBox="0 0 400 270" aria-label="Quatro etapas encadeadas">
+        <path class="bn" d="M46 214L126 160l14 18-80 54z"/><path class="bn" d="M138 152l90-28 6 22-90 28z"/><path class="bn" d="M238 120l84-52 12 18-84 52z"/>
+        <circle class="bn" cx="52" cy="226" r="15"/><circle class="fx" data-s="1" cx="52" cy="226" r="15" fill="var(--o)"/>
+        <circle class="bn" cx="136" cy="164" r="13"/><circle class="fx" data-s="2" cx="136" cy="164" r="13" fill="var(--r)"/>
+        <circle class="bn" cx="236" cy="132" r="13"/><circle class="fx" data-s="3" cx="236" cy="132" r="13" fill="var(--g)"/>
+        <circle class="bn" cx="334" cy="72" r="15"/><circle class="fx" data-s="4" cx="334" cy="72" r="15" fill="var(--b)"/>
+        <text class="lb" x="76" y="244">1. DS em código</text><text class="en" x="76" y="256">componentes e tokens</text>
+        <text class="lb" x="70" y="132" text-anchor="middle">2. lugar p/ montar</text><text class="en" x="70" y="144" text-anchor="middle">kit, Storybook, editor</text>
+        <text class="lb" x="236" y="174" text-anchor="middle">3. IA com contexto</text><text class="en" x="236" y="186" text-anchor="middle">conhece o sistema</text>
+        <text class="lb" x="320" y="34" text-anchor="middle">4. acordo de entrega</text><text class="en" x="320" y="46" text-anchor="middle">o que conta como 80%</text>
+      </svg>
+      <p class="cap"><b>Repare:</b> as articulações acendem em ordem, de baixo para cima.</p></article>
+
+    <article class="pl wide" id="f62"><span class="fn">fig. 6.2</span><h3>Quatro armadilhas</h3><div class="en2">Pitfalls</div>
+      <p class="lead">Quatro riscos conhecidos antes de adotar.</p>
+      <svg viewBox="0 0 800 250" aria-label="Quatro armadilhas ilustradas">
+        <g><rect class="bn" x="60" y="20" width="80" height="130" rx="12"/><path class="dw crack" data-s="1" d="M100 22l-12 28 16 14-14 26 18 18-10 40" fill="none" stroke="var(--r)" stroke-width="2"/>
+          <text class="lb" x="100" y="180" text-anchor="middle" font-weight="600">80% mal feitos</text><text class="en" x="100" y="194" text-anchor="middle">custam mais que 0%;</text><text class="en" x="100" y="206" text-anchor="middle">qualidade do código</text><text class="en" x="100" y="218" text-anchor="middle">é critério de entrega</text></g>
+        <g><circle cx="300" cy="84" r="56" fill="none" stroke="var(--ld)" stroke-dasharray="4 3"/><text class="en" x="300" y="18" text-anchor="middle">design system</text><rect x="276" y="70" width="22" height="22" rx="4" fill="var(--r)"/><rect x="304" y="76" width="22" height="12" rx="6" fill="var(--r)"/><rect class="float" x="360" y="40" width="22" height="22" rx="2" fill="var(--st)"/>
+          <text class="lb" x="300" y="180" text-anchor="middle" font-weight="600">fora do sistema</text><text class="en" x="300" y="194" text-anchor="middle">montar só com o que existe;</text><text class="en" x="300" y="206" text-anchor="middle">propor novos por um</text><text class="en" x="300" y="218" text-anchor="middle">caminho claro</text></g>
+        <g><path d="M430 140V30M430 140h140" stroke="var(--ld)" fill="none"/><path class="dw" data-s="1" d="M432 136C470 134 480 70 520 52S560 40 568 38" fill="none" stroke="var(--l)" stroke-width="2.4"/><text class="en" x="500" y="154" text-anchor="middle">tempo</text>
+          <text class="lb" x="500" y="180" text-anchor="middle" font-weight="600">curva de aprendizado</text><text class="en" x="500" y="194" text-anchor="middle">formação e tempo;</text><text class="en" x="500" y="206" text-anchor="middle">mudança de modelo,</text><text class="en" x="500" y="218" text-anchor="middle">não de ferramenta</text></g>
+        <g><circle cx="700" cy="84" r="50" fill="none" stroke="var(--ld)"/><circle cx="700" cy="84" r="32" fill="none" stroke="var(--ld)"/><circle cx="700" cy="84" r="12" fill="var(--b)"/><rect x="742" y="24" width="40" height="14" rx="3" fill="var(--st)"/><text class="en" x="762" y="16" text-anchor="middle">ferramenta</text>
+          <text class="lb" x="700" y="180" text-anchor="middle" font-weight="600">ferramenta como fim</text><text class="en" x="700" y="194" text-anchor="middle">o alvo é parar de</text><text class="en" x="700" y="206" text-anchor="middle">construir duas vezes</text></g>
+      </svg>
+      <p class="cap"><b>Repare:</b> a peça cinza fora do círculo flutua sem sistema; o alvo azul está no centro, e a ferramenta, fora dele.</p></article>
+
+    <article class="pl wide" id="f63"><span class="fn">fig. 6.3</span><h3>Como começar</h3><div class="en2">How to start · por fluxo</div>
+      <p class="lead">Um caminho possível, em cinco passos. Cada um aprende com o anterior.</p>
+      <svg viewBox="0 0 800 190" aria-label="Cinco passos">
+        <line x1="60" y1="60" x2="740" y2="60" stroke="var(--line)" stroke-width="3"/>
+        <line class="dw" data-s="1" x1="60" y1="60" x2="740" y2="60" stroke="var(--g)" stroke-width="4" style="stroke-dasharray:680;stroke-dashoffset:680;transition-duration:4.5s;transition-timing-function:linear"/>
+        <g text-anchor="middle" id="steps"></g>
+      </svg>
+      <p class="cap"><b>Repare:</b> o último passo é azul porque expandir depende da engenharia junto.</p></article>
+
+    <article class="pl" id="f64" style="background:var(--g);border-color:var(--g);color:#16230f"><span class="fn" style="color:#2f4a22">fig. 6.4</span><h3>Material de construção</h3><div class="en2" style="color:#2f4a22">Building material</div>
+      <p class="lead" style="color:#16230f;font-size:17px">O design system deixa de ser um acordo visual. Design e engenharia constroem com ele a mesma coisa, uma vez só, e a tela que o usuário vê passa a ser a tela que o design pensou.</p>
+      <p class="cap" style="color:#2f4a22;border-color:#2f4a22">Método em teste com o time. Telas e dados ilustrativos.</p></article>
+  </div>
+</section>
+
+<!-- USE -->
+<section class="ch" id="use">
+  <header><div><span class="n">apêndice</span><h2>use este atlas em outras ferramentas</h2></div>
+  <p>O jeito de montar esta página virou uma skill: instruções que uma IA segue para transformar qualquer método, artigo ou processo num atlas animado como este. Baixe os arquivos e aplique na ferramenta que você usa.</p></header>
+  <div class="grid">
+    <article class="pl"><span class="fn">kit</span><h3>Arquivos</h3><div class="en2">Downloads</div>
+      <p class="lead">Quatro arquivos, para servir em qualquer ferramenta.</p>
+      <div class="dl">
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/atlas-cientifico-animado.skill"><b>atlas-cientifico-animado.skill</b><small>pacote para Claude: instruções e página de exemplo</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/SKILL.md"><b>SKILL.md</b><small>instruções no formato de skill</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/prompt-atlas.md"><b>prompt-atlas.md</b><small>as mesmas instruções como prompt, para qualquer IA</small></a>
+        <a href="https://github.com/LouizeB/80-20-metod/raw/main/skill/exemplo-metodo-8020.html"><b>exemplo-metodo-8020.html</b><small>esta página, como modelo para a IA</small></a>
+      </div>
+      <p class="cap"><b>Repare:</b> o exemplo é o que mais melhora o resultado. Anexe junto sempre que a ferramenta deixar.</p></article>
+
+    <article class="pl"><span class="fn">ferramenta</span><h3>Claude</h3><div class="en2">claude.ai e app</div>
+      <ol class="how"><li>Baixe o <code>.skill</code>.</li><li>Envie o arquivo na área de skills do Claude (pode depender das permissões da sua organização).</li><li>Peça: “faz um atlas animado do processo X”.</li></ol>
+      <p class="cap"><b>Repare:</b> sem acesso a skills, cole o <code>prompt-atlas.md</code> e anexe o exemplo.</p></article>
+
+    <article class="pl"><span class="fn">ferramenta</span><h3>Claude Code</h3><div class="en2">terminal e IDE</div>
+      <ol class="how"><li>Descompacte o <code>.skill</code>.</li><li>Coloque a pasta em <code>~/.claude/skills/</code> (para todos os projetos) ou em <code>.claude/skills/</code> (só para o projeto).</li><li>Peça o atlas no chat do projeto.</li></ol>
+      <p class="cap"><b>Repare:</b> a pasta precisa manter o <code>SKILL.md</code> e a pasta <code>assets/</code> juntos.</p></article>
+
+    <article class="pl"><span class="fn">ferramenta</span><h3>Cursor e Windsurf</h3><div class="en2">regras do projeto</div>
+      <ol class="how"><li>Crie um arquivo de regra do projeto (por exemplo em <code>.cursor/rules/</code>).</li><li>Cole o conteúdo do <code>prompt-atlas.md</code>.</li><li>Salve o exemplo HTML no repositório e cite o caminho na regra.</li></ol>
+      <p class="cap"><b>Repare:</b> deixe a regra para uso sob pedido, para não pesar em todas as conversas.</p></article>
+
+    <article class="pl"><span class="fn">ferramenta</span><h3>ChatGPT e Gemini</h3><div class="en2">GPT, Gem ou projeto</div>
+      <ol class="how"><li>Crie um GPT, Gem ou projeto com instruções próprias.</li><li>Cole o <code>prompt-atlas.md</code> nas instruções.</li><li>Anexe o exemplo HTML como arquivo de conhecimento.</li></ol>
+      <p class="cap"><b>Repare:</b> peça a página em um único arquivo HTML e abra no navegador para conferir.</p></article>
+
+    <article class="pl"><span class="fn">ferramenta</span><h3>Copilot, Codex e agentes</h3><div class="en2">AGENTS.md e similares</div>
+      <ol class="how"><li>Copie o <code>prompt-atlas.md</code> para o arquivo de instruções do repositório (<code>AGENTS.md</code> ou <code>.github/copilot-instructions.md</code>).</li><li>Coloque o exemplo HTML no repositório.</li><li>Peça a página ao agente.</li></ol>
+      <p class="cap"><b>Repare:</b> agentes que rodam código podem testar a página sozinhos; peça que confiram claro, escuro e celular.</p></article>
+
+    <article class="pl full"><span class="fn">conteúdo</span><h3>Instruções da skill</h3><div class="en2">SKILL.md · ler ou copiar</div>
+      <div class="chips"><button id="cpy" style="--c:var(--g)">Copiar instruções</button><span class="note" id="cpyMsg" aria-live="polite"></span></div>
+      <details><summary>Ver o texto completo</summary><pre id="skillTxt">---
+name: atlas-cientifico-animado
+description: Transforma um método, artigo ou processo em uma página explicativa animada no estilo de atlas científico e anatômico (pranchas numeradas, desenhos de linha, Gestalt, modo claro/escuro). Use quando pedirem página explicativa animada, atlas, explainer visual ou &quot;estilo mapa anatômico/científico&quot;.
+---
+
+# Atlas científico animado
+
+Página HTML única, sem build, que explica um método como um atlas: capítulos, pranchas numeradas e figuras SVG animadas em loop. Referência pronta: `assets/exemplo-metodo-8020.html` (atlas do método 80/20). Leia o exemplo antes de construir e reaproveite o CSS, o JS e os padrões de figura.
+
+## Fluxo
+
+1. **Reunir o conteúdo.** Leia o artigo ou texto-fonte (projeto, docs, conversas anteriores). Extraia: tese em 1 frase, problema, mecanismo, partes, papéis, riscos, primeiros passos. Não invente números, depoimentos nem resultados; dados de exemplo levam a marca &quot;ilustrativo&quot;.
+2. **Planejar capítulos.** De 5 a 7 partes, com 3 pranchas cada (ou 1 larga + 1). Estrutura padrão:
+   - como ler este atlas (regras de Gestalt usadas)
+   - parte 1 o problema · parte 2 o método · parte 3 a base/estrutura · parte 4 na prática · parte 5 pessoas · parte 6 adoção
+3. **Abrir com a fig. 0.** Um diagrama-síntese em perspectiva: eixos com &quot;+&quot;, ponto de origem rotulado, planos que crescem em profundidade, linhas de projeção tracejadas, rótulo &quot;título:&quot; + descrição curta acima de cada plano.
+4. **Escrever cada prancha** nesta ordem fixa (hierarquia):
+   `fig. N.N` → título (mono, 20px) → subtítulo em inglês → explicação (1 a 2 frases, sans 15px) → figura SVG → nota **&quot;Repare:&quot;** dizendo onde olhar.
+5. **Animar** cada figura com uma ideia de movimento ligada ao conteúdo (ver catálogo).
+6. **Verificar**: renderizar com Playwright em 1320px e 390px, nos dois temas, checar erros de console, rótulos cortados ou sobrepostos e largura sem rolagem horizontal (só a fig. 0 rola no celular).
+7. **Entregar** como artefato; se pedirem, enviar para um repositório (index.html + README) e Vercel como site estático (framework &quot;Other&quot;, sem build).
+
+## Estética
+
+- **Tipografia:** IBM Plex Mono para títulos, rótulos e legendas; IBM Plex Sans para texto corrido (legibilidade). Título da página em minúsculas com cursor `_` piscando.
+- **Desenho:** linhas de tinta finas, formas neutras em cinza (`--bone`, `--st`) como fundo; cor só no que importa. Rótulos com linha de chamada (`.lb` + `.en` em inglês menor).
+- **Cores por categoria (sempre as mesmas):** terracota `#c96a5c`, ocre `#d9b45a`, verde `#8bbf6a`, lilás `#c58cc4`, azul `#5b6fd6`. Defina o significado de cada uma na legenda do topo e mantenha em todas as figuras.
+- **Temas:** claro padrão, botão &quot;Modo escuro&quot; que grava em `localStorage`; todas as cores via variáveis CSS com versão `[data-theme=dark]`. Nada de `#fff`/`#333` fixo dentro de SVG, exceto texto sobre círculo colorido.
+
+## Gestalt e espaçamento
+
+- **Semelhança:** cada cor = uma categoria, em todo o atlas.
+- **Proximidade:** escala de 8px. Dentro da prancha 4–16px; entre pranchas 24px; entre capítulos 64px.
+- **Região comum:** cada capítulo numa faixa `--band` com cantos arredondados; pranchas brancas dentro.
+- **Continuidade:** setas, linhas e passos ligados guiam a sequência.
+- **Figura e fundo:** cinza para contexto, cor para o foco.
+- **Hierarquia:** cabeçalho de capítulo em 2 colunas (número + título | parágrafo), com linha de 1.5px embaixo.
+- Grade de 3 colunas (2 em ≤1100px, 1 em ≤720px), `align-items:start` para não sobrar espaço vazio dentro das pranchas; a nota &quot;Repare&quot; vem logo após a figura, nunca empurrada para o fundo.
+
+## Catálogo de animações (SVG + CSS)
+
+- **Sequência em loop** (`seq()` do exemplo): elementos com `data-s=&quot;n&quot;` ganham `.on` em ordem, só quando visíveis (IntersectionObserver). Use com `.fx` (fade) e `.dw` (traço desenhando).
+- **Esteira com perdas:** itens deslizando (`mv`) e alguns caindo no meio (`lost`).
+- **Fluxo de dados:** `stroke-dasharray` correndo (`flow`).
+- **Barra que cresce** (`grow`), **anel pulsando** (`ring`), **forma instável** (`wob`), **peça flutuando** (`float`), **esqueleto carregando** (`pulse`), **cursor** (`blink`).
+- **Interativas:** camadas isométricas liga/desliga (vista explodida); player de estados com pausar e velocidade 0,5x/1x/2x; árvore de IDs com destaque.
+- Sempre: `@media (prefers-reduced-motion:reduce)` desliga animações e `seq()` mostra o estado final.
+
+## Armadilhas
+
+- Rótulos longos em SVG estouram: abrevie, quebre com `|` em `&lt;tspan&gt;` ou reduza para 10px naquela figura.
+- Marcadores (`marker`) definidos em um SVG valem na página toda; defina uma vez.
+- Script único no fim do `&lt;body&gt;`, dentro de `{ }`; rode `node --check` no JS extraído.
+- Não use nomes internos da empresa em versões públicas, salvo pedido.
+</pre></details></article>
+  </div>
+</section>
+</main>
+
+<style>
+.dl{display:grid;gap:8px;margin-bottom:var(--s2)}
+.dl a{display:block;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none}
+.dl a:hover{background:var(--gT)}
+.dl b{font:600 13.5px var(--mono);overflow-wrap:anywhere}.dl small{display:block;font-size:13px;color:var(--soft)}
+.how{margin:var(--s2) 0 var(--s2);padding-left:20px;font-size:15px;color:var(--ink2);display:grid;gap:6px}
+code{font:13px var(--mono);background:var(--band);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+details summary{cursor:pointer;font:500 14px var(--mono);min-height:44px;display:flex;align-items:center}
+pre{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--band);padding:var(--s2);border-radius:6px;max-height:420px;overflow:auto;color:var(--ink2)}
+.note{font:12.5px var(--mono);color:var(--soft);align-self:center}
+footer{padding:var(--s8) 0 var(--s6);font:13px var(--mono);color:var(--soft)}
+.mv{animation:mv 4.8s linear infinite;opacity:0}
+.lost{animation:lost 4.8s linear infinite;opacity:0}
+@keyframes mv{0%{transform:translateX(0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateX(184px);opacity:0}}
+@keyframes lost{0%{transform:translate(0,0);opacity:0}8%{opacity:1}45%{transform:translate(92px,0);opacity:1}70%{transform:translate(100px,62px);opacity:0}100%{opacity:0}}
+.flow{stroke:var(--b);stroke-width:2;stroke-dasharray:4 6;fill:none;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.sk{fill:var(--sk1);animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{to{fill:var(--sk2)}}
+.cur{animation:blink 1s steps(1) infinite}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 3.6s ease-in-out infinite}@keyframes grow{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+.ring{animation:ring 1.6s ease-in-out infinite}@keyframes ring{50%{opacity:.25}}
+.wob{transform-box:fill-box;transform-origin:center;animation:wob 2.4s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-2deg) translate(2px,-1px)}}
+.float{animation:float 2.6s ease-in-out infinite}@keyframes float{50%{transform:translate(4px,-6px)}}
+#sts g{transition:opacity .4s}#sts g.dim{opacity:.35}#sts g.cur2 .fr{stroke:var(--ink);stroke-width:3}
+.iso polygon{transition:fill .4s}
+.gs svg{max-height:150px}
+</style>
+<footer class="wrap">atlas_80/20 · baseado no artigo “Construir uma vez: o método 80/20 para design em código”.</footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+const tb=$('#theme'),root=document.documentElement;
+const setT=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'Modo claro':'Modo escuro';tb.setAttribute('aria-pressed',t==='dark'?'true':'false');try{localStorage.setItem('t8020',t)}catch(e){}};
+if(root.dataset.theme!=='dark')root.dataset.theme='light';setT(root.dataset.theme);
+tb.addEventListener('click',()=>setT(root.dataset.theme==='dark'?'light':'dark'));
+
+function seq(el,{max,step=800,hold=2600,onStep}){
+  const els=[...el.querySelectorAll('[data-s]')];
+  let n=0,t=null;
+  const paint=()=>{els.forEach(e=>e.classList.toggle('on',+e.dataset.s<=n));onStep&&onStep(n)};
+  const tick=()=>{n=n>=max?0:n+1;paint();t=setTimeout(tick,n===max?hold:(n===0?700:step))};
+  if(RM){n=max;paint();return}
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!t)tick()}else{clearTimeout(t);t=null}}),{threshold:.2}).observe(el);
+}
+
+// fig 0: planos em perspectiva
+const O=[60,420];
+const P=[
+  {L:150,W:150,T:252,H:128,S:26,c:'gT',k:'g',t:'superfície:',d:['o que se vê','na tela.'],w:[['botão','cor'],['campo','texto']]},
+  {L:360,W:226,T:170,H:178,S:38,c:'gT',k:'g',t:'estrutura:',d:['o que sustenta a tela,','mas pouca gente vê.'],w:[['componentes','estados'],['tokens','acessibilidade']]},
+  {L:630,W:240,T:78,H:236,S:50,c:'bT',k:'b',t:'funcionamento:',d:['o que faz a tela','virar produto.'],w:[['dados e|APIs','testes'],['regras de|negócio','publicação']]}];
+let h=`<line x1="${O[0]}" y1="${O[1]}" x2="${O[0]}" y2="36" stroke="var(--ld)" stroke-width="1.4"/><text x="${O[0]}" y="30" text-anchor="middle" font-size="18" fill="var(--ink)">+</text>
+<line x1="${O[0]}" y1="${O[1]}" x2="880" y2="${O[1]}" stroke="var(--ld)" stroke-width="1.4"/><text x="890" y="${O[1]+6}" font-size="18" fill="var(--ink)">+</text>
+<text x="30" y="250" transform="rotate(-90 30 250)" text-anchor="middle" fill="var(--ink)">visível ao usuário</text>
+<text x="470" y="492" text-anchor="middle" fill="var(--ink)">profundidade no código</text>
+<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="var(--ink)"/><g stroke="var(--ink)" stroke-width="1.4"><path d="M44 404l-6-6M76 404l6-6M44 436l-6 6M60 400v-8"/></g><text class="t" x="74" y="448">tela</text>`;
+P.forEach((p,i)=>{
+  const tl=[p.L,p.T],tr=[p.L+p.W,p.T+p.S],br=[p.L+p.W,p.T+p.H+p.S*.35],bl=[p.L,p.T+p.H];
+  const mx=p.L+p.W/2,my=p.T+p.H/2;
+  h+=`<g class="fx" data-s="${i+1}">
+  <path class="dash" d="M${O} L${tl} M${O} L${bl} M${O} L${br}"/>
+  <polygon points="${tl} ${tr} ${br} ${bl}" fill="var(--${p.c})" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="${mx}" y1="${p.T+p.S/2}" x2="${mx}" y2="${p.T+p.H+p.S*.17}" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="${p.L}" y1="${my}" x2="${p.L+p.W}" y2="${my+p.S*.68}" stroke="var(--ink)" stroke-width="1.2"/>
+  ${p.w.map((row,r)=>row.map((wd,c)=>`<text class="w" x="${p.L+10+c*p.W/2}" y="${p.T+24+r*p.H/2+c*p.S*.5}" fill="var(--ink)">${wd.split('|').map((t,j)=>`<tspan x="${p.L+10+c*p.W/2}" dy="${j?14:0}">${t}</tspan>`).join('')}</text>`).join('')).join('')}
+  <text class="t" x="${p.L}" y="${p.T-62}" fill="var(--ink)">${p.t}</text>
+  ${p.d.map((d,j)=>`<text x="${p.L}" y="${p.T-44+j*15}" fill="var(--ink2)">${d}</text>`).join('')}
+  <path d="M${p.L+18} ${p.T-18}v14M${p.L+13} ${p.T-9}l5 6 5-6" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  <circle cx="${p.L+p.W-10}" cy="${p.T+p.S-4}" r="0" fill="none"/>
+  </g>`});
+h+=`<defs><marker id="ar0" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L5 10L10 0z" fill="var(--ink)" transform="rotate(-90 5 5)"/></marker></defs>
+<g class="fx" data-s="4"><rect x="150" y="434" width="420" height="6" fill="var(--g)"/><rect x="630" y="434" width="240" height="6" fill="var(--b)"/><text x="360" y="460" text-anchor="middle" fill="var(--ink)" font-size="12">design · 80%</text><text x="750" y="460" text-anchor="middle" fill="var(--ink)" font-size="12">engenharia · 20%</text></g>`;
+$('#hero').innerHTML=h;
+seq($('#hero'),{max:4,step:1300,hold:4200});
+
+// como ler: gestalt
+const G=[
+ ['semelhança','Similarity','Mesma cor, mesma categoria. Terracota é sempre componente; azul é sempre engenharia.',
+  '<circle cx="40" cy="50" r="12" fill="var(--r)"/><circle cx="80" cy="50" r="12" fill="var(--b)"/><circle cx="120" cy="50" r="12" fill="var(--r)"/><circle cx="160" cy="50" r="12" fill="var(--b)"/><circle cx="40" cy="90" r="12" fill="var(--r)"/><circle cx="80" cy="90" r="12" fill="var(--b)"/><circle cx="120" cy="90" r="12" fill="var(--r)"/><circle cx="160" cy="90" r="12" fill="var(--b)"/><g font-size="10" fill="var(--soft)"><text x="200" y="54">componente</text><text x="200" y="94">engenharia</text></g>'],
+ ['proximidade','Proximity','O que está perto pertence junto. Título, legenda e figura de uma prancha ficam juntos; capítulos ficam afastados.',
+  '<g fill="var(--st)"><circle cx="30" cy="50" r="8"/><circle cx="52" cy="50" r="8"/><circle cx="30" cy="72" r="8"/><circle cx="52" cy="72" r="8"/><circle cx="140" cy="50" r="8"/><circle cx="162" cy="50" r="8"/><circle cx="140" cy="72" r="8"/><circle cx="162" cy="72" r="8"/></g><text x="41" y="110" font-size="10" fill="var(--soft)" text-anchor="middle">grupo 1</text><text x="151" y="110" font-size="10" fill="var(--soft)" text-anchor="middle">grupo 2</text>'],
+ ['região comum','Common region','Cada parte do atlas vive numa faixa de fundo própria. O fundo diz: isto é um capítulo.',
+  '<rect x="14" y="26" width="110" height="80" rx="8" fill="var(--band)" stroke="var(--line)"/><circle cx="44" cy="66" r="10" fill="var(--st)"/><circle cx="94" cy="66" r="10" fill="var(--st)"/><circle cx="160" cy="66" r="10" fill="var(--st)"/><text x="69" y="122" font-size="10" fill="var(--soft)" text-anchor="middle">mesmo capítulo</text>'],
+ ['continuidade','Continuity','Linhas e setas conduzem o olho em sequência: da origem à inserção, do passo 1 ao 5.',
+  '<path class="dw" data-s="1" d="M14 96C60 96 70 40 120 40S190 80 230 60" fill="none" stroke="var(--g)" stroke-width="2.4"/><circle cx="14" cy="96" r="6" fill="var(--g)"/><circle cx="230" cy="60" r="6" fill="var(--b)"/>'],
+ ['figura e fundo','Figure–ground','Desenhos em cinza são o fundo; a cor marca o que importa naquela figura.',
+  '<rect class="bn" x="20" y="24" width="60" height="90" rx="10"/><rect x="30" y="40" width="40" height="10" rx="2" fill="var(--mute)"/><rect x="30" y="58" width="40" height="10" rx="2" fill="var(--r)"/><rect x="30" y="76" width="40" height="10" rx="2" fill="var(--mute)"/><line class="ld" x1="70" y1="63" x2="110" y2="63"/><text x="114" y="66" font-size="10" fill="var(--ink)">o que importa</text>'],
+ ['hierarquia','Hierarchy','Ler na ordem: número da figura, título, explicação, desenho e, por fim, a nota “repare”.',
+  '<text x="14" y="30" font-size="9" fill="var(--soft)">fig. 0.0</text><text x="14" y="52" font-size="17" font-weight="700" fill="var(--ink)">Título</text><text x="14" y="66" font-size="9" fill="var(--soft)">subtítulo</text><rect x="14" y="76" width="150" height="5" rx="2" fill="var(--mute)"/><rect x="14" y="86" width="120" height="5" rx="2" fill="var(--mute)"/><rect x="14" y="98" width="70" height="20" rx="3" fill="var(--bone)" stroke="var(--st)"/><path d="M14 126h150" stroke="var(--line)" stroke-dasharray="3 3"/>']];
+$('#gestalt').innerHTML=G.map(([t,e,d,s],i)=>`<article class="pl gs" id="g${i}"><span class="fn">regra ${i+1}</span><h3>${t}</h3><div class="en2">${e}</div><p class="lead">${d}</p><svg viewBox="0 0 280 130" aria-hidden="true">${s}</svg></article>`).join('');
+seq($('#g3'),{max:1,step:1800,hold:1800});
+
+// fig 2.1 segmentos
+const segs=[['componentes','components'],['tokens','tokens'],['estados','states'],['textos','final copy'],['navegação','navigation'],['variações','variants'],['acessível','accessible'],['fluxos','flows'],['APIs/regras','APIs, rules'],['testes/QA','tests']];
+let s3='';
+segs.forEach(([pt,en],i)=>{
+  const x=12+i*38,cx=x+17,eng=i>7,up=i%2===0,anc=i===0?'start':i===9?'end':'middle',tx=i===0?x:i===9?x+34:cx;
+  s3+=`<rect class="bn" x="${x}" y="112" width="34" height="44" rx="8"/><rect class="fx" data-s="${i+1}" x="${x}" y="112" width="34" height="44" rx="8" fill="var(--${eng?'b':'g'})"/>`;
+  s3+=up?`<line class="ld" x1="${cx}" y1="96" x2="${cx}" y2="112"/><text class="lb" x="${tx}" y="78" text-anchor="${anc}">${pt}</text><text class="en" x="${tx}" y="90" text-anchor="${anc}">${en}</text>`
+        :`<line class="ld" x1="${cx}" y1="156" x2="${cx}" y2="172"/><text class="lb" x="${tx}" y="186" text-anchor="${anc}">${pt}</text><text class="en" x="${tx}" y="198" text-anchor="${anc}">${en}</text>`;
+});
+s3+=`<path d="M12 218v8h302v-8" fill="none" stroke="var(--ld)"/><text class="lb" x="163" y="244" text-anchor="middle">design · 80%</text><path d="M316 218v8h72v-8" fill="none" stroke="var(--ld)"/><text class="lb" x="352" y="244" text-anchor="middle">eng. · 20%</text>`;
+s3+=`<text class="lb" x="200" y="28" text-anchor="middle" font-size="13" font-weight="600">uma tela, dez partes</text>`;
+$('#segs').innerHTML=s3;
+seq($('#f21'),{max:10,step:420,hold:3200});
+
+// fig 3.3 iso
+const lay=[['qa','regras e QA','b',0],['dat','dados e APIs','b',0],['st','estados','l',1],['txt','textos','g',1],['comp','componentes','r',1],['tok','tokens','o',1]];
+let s4='';
+for(let i=lay.length-1;i>=0;i--){const y=14+i*30,[k,pt,c]=lay[i];
+  s4+=`<g class="iso"><polygon id="ly-${k}" data-c="${c}" points="190,${y} 280,${y+26} 190,${y+52} 100,${y+26}" stroke="var(--st)" stroke-width="1.2"/></g><line class="ld" x1="280" y1="${y+26}" x2="300" y2="${y+26}"/><text class="lb" x="304" y="${y+30}">${pt}</text>`;}
+s4+=`<text class="en" x="14" y="60">eng.</text><path d="M60 46v52" stroke="var(--b)" stroke-width="2"/><text class="en" x="14" y="160">design</text><path d="M60 112v110" stroke="var(--g)" stroke-width="2"/>`;
+$('#iso').innerHTML=s4;
+const isoT=$('#isoT');
+isoT.innerHTML=lay.slice().reverse().map(([k,pt,c,on])=>`<button id="tg-${k}" data-k="${k}" aria-pressed="${on?'true':'false'}" style="--c:var(--${c})">${pt}<small>${c==='b'?'eng.':'design'}</small></button>`).join('');
+const syncI=()=>isoT.querySelectorAll('button').forEach(b=>{const p=$('#ly-'+b.dataset.k);p.style.fill=b.getAttribute('aria-pressed')==='true'?`var(--${p.dataset.c})`:'var(--bone)'});
+isoT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');syncI()});
+syncI();
+
+// fig 4.1 estados
+const caps=['vazio: o texto explica o que vai aparecer no primeiro acesso.','carregando: esqueleto no lugar do conteúdo, sem tela em branco.','erro: mensagem clara e um caminho para tentar de novo.','sucesso: conteúdo real, com componentes do sistema e dados da engenharia (azul).'];
+const gs=[...document.querySelectorAll('#sts g[data-i]')],stC=$('#stC'),stP=$('#stP'),cap=$('#stCap');
+[0.5,1,2].forEach(v=>{const b=document.createElement('button');b.textContent=v+'x';b.dataset.v=v;b.id='sp-'+String(v).replace('.','');b.style.setProperty('--c','var(--ink)');b.setAttribute('aria-pressed',v===1?'true':'false');stC.appendChild(b)});
+let cur=0,speed=1,playing=!RM,el=0,last=0;
+const show=i=>{cur=i;el=0;gs.forEach((g,j)=>{g.classList.toggle('cur2',j===i);g.classList.toggle('dim',j!==i)});cap.innerHTML='<b>Agora:</b> '+caps[i]};
+gs.forEach((g,j)=>{g.style.cursor='pointer';g.addEventListener('click',()=>show(j))});
+stC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b===stP){playing=!playing;b.textContent=playing?'Pausar':'Reproduzir';b.setAttribute('aria-pressed',playing?'true':'false');return}
+  speed=+b.dataset.v;stC.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+if(!playing){stP.textContent='Reproduzir';stP.setAttribute('aria-pressed','false')}
+const loop=ts=>{const dt=last?ts-last:0;last=ts;if(playing){el+=dt*speed;if(el>=3000)show((cur+1)%4)}requestAnimationFrame(loop)};
+show(0);requestAnimationFrame(loop);
+
+// fig 4.2 árvore
+const tree=[['A','r',['A1.1','A1.2','A1.3','A1.4']],['W','g',['W1.1','W1.2']],['E','b',['E1.1','E1.2']]];
+let s10='',y=16;
+tree.forEach(([p,c,ids])=>{const top=y,cy=top+(ids.length-1)*13+10;
+  s10+=`<circle cx="40" cy="${cy}" r="16" fill="var(--${c})"/><text x="40" y="${cy+5}" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">${p}1</text>`;
+  ids.forEach((id,k)=>{const yy=top+k*26+10;
+    s10+=`<path d="M56 ${cy}C90 ${cy} 90 ${yy} 120 ${yy}" fill="none" stroke="var(--ld)" stroke-width=".8"/><rect class="bn" ${id==='A1.4'?'id="hit"':''} x="120" y="${yy-10}" width="56" height="20" rx="4"/><text class="lb" x="148" y="${yy+4}" text-anchor="middle">${id}</text>`});
+  y+=ids.length*26+12;});
+s10+=`<g class="fx" data-s="1"><line class="ld" x1="176" y1="88" x2="212" y2="88"/><rect x="214" y="70" width="176" height="36" rx="6" fill="var(--ink)"/><text x="302" y="92" text-anchor="middle" fill="var(--plate)" font-size="12">“muda o texto da A1.4”</text></g>`;
+s10+=`<g font-size="10" fill="var(--soft)"><text x="200" y="160">A = app</text><text x="200" y="176">W = site</text><text x="200" y="192">E = e-mail</text></g>`;
+$('#tree').innerHTML=s10;
+const hit=$('#hit');
+seq($('#f42'),{max:2,step:700,hold:3000,onStep:n=>{hit.style.fill=n>=2?'var(--r)':''}});
+
+// fig 6.3 passos
+const st=[['fluxo piloto','componentes maduros','g'],['contrato de 80%','quem entrega o quê','g'],['medir desde o dia 1','horas poupadas,|código aproveitado,|custo de IA por tela','g'],['conversar com o time','o que falta na|ferramenta e no DS','g'],['expandir por fluxo','um de cada vez','b']];
+$('#steps').innerHTML=st.map(([t,d,c],i)=>{const x=60+i*170;return `<circle class="bn" cx="${x}" cy="60" r="18"/><circle class="fx" data-s="${i+1}" cx="${x}" cy="60" r="18" fill="var(--${c})"/><text x="${x}" y="65" font-weight="700" font-size="14" fill="var(--ink)">${i+1}</text><text class="lb" x="${x}" y="104">${t}</text>${d.split('|').map((l,j)=>`<text class="en" x="${x}" y="${118+j*12}">${l}</text>`).join('')}`}).join('');
+seq($('#f63'),{max:5,step:900,hold:3000});
+
+// outras sequências
+[['#f12',3,900],['#f13',6,800],['#f22',5,700],['#f31',4,900],['#f32',3,900],['#f45',3,800],['#f51',3,800],['#f52',3,1000],['#f61',4,900]].forEach(([s,m,t])=>seq($(s),{max:m,step:t,hold:3000}));
+seq($('#f62'),{max:1,step:2000,hold:2000});
+// copiar skill
+$('#cpy').addEventListener('click',async()=>{const m=$('#cpyMsg');try{await navigator.clipboard.writeText($('#skillTxt').textContent);m.textContent='Copiado.'}catch(e){m.textContent='Não deu para copiar aqui. Abra o texto e selecione.'}});
+}
+</script>
+</body>
+</html>

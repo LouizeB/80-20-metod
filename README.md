@@ -13,3 +13,7 @@ Abra `index.html` no navegador.
 ## Deploy
 
 Importe o repositório na Vercel (framework: Other, sem build command). A raiz é servida como site estático.
+
+## Skill
+
+A pasta `skill/` tem a skill `atlas-cientifico-animado` (`.skill`, `SKILL.md`, `prompt-atlas.md` e o exemplo HTML) para usar em Claude, Claude Code, Cursor, ChatGPT, Gemini, Copilot e outros agentes.
