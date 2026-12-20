@@ -3,7 +3,7 @@
 **Construir cada tela uma vez só.**
 O design entrega 80% da tela já em código, montada com o design system. A engenharia faz os 20% que só ela sabe fazer.
 
-[Ver a página explicativa animada](./index.html) · [Aprender em 5 lições](./docs) · [Instalar a skill](./docs/03-instalar-a-skill.md) · [Ver um exemplo pronto](./exemplo/fluxo-A1-cadastro)
+**[▶ Ver a página explicativa animada](https://raw.githack.com/LouizeB/80-20-metod/main/index.html)** · [Aprender em 5 lições](./docs) · [Instalar a skill](./docs/03-instalar-a-skill.md) · [Ver um exemplo pronto](./exemplo/fluxo-A1-cadastro)
 
 ---
 
@@ -47,7 +47,7 @@ Escolha o seu caso:
 | **Designer** | [1. O que é o método](./docs/01-o-que-e-o-metodo.md) | [Instale a skill](./docs/03-instalar-a-skill.md) e peça sua primeira tela |
 | **Engenharia** | [2. A trilha em 4 passos](./docs/02-a-trilha-em-4-passos.md) | Leia o [exemplo de handoff](./exemplo/fluxo-A1-cadastro/HANDOFF.md) |
 | **Liderança / produto** | [4. Seu primeiro piloto](./docs/04-seu-primeiro-piloto.md) | Escolha um fluxo e defina as métricas |
-| **Curioso** | [A página animada](./index.html) | [Perguntas frequentes](./docs/05-perguntas-frequentes.md) |
+| **Curioso** | [A página animada](https://raw.githack.com/LouizeB/80-20-metod/main/index.html) | [Perguntas frequentes](./docs/05-perguntas-frequentes.md) |
 
 ---
 
@@ -116,6 +116,7 @@ Monte o fluxo A1 (cadastro) com o nosso design system seguindo o método 80/20.
 
 ## Ver a página
 
+- **Online:** https://raw.githack.com/LouizeB/80-20-metod/main/index.html
 - **No computador:** baixe o repositório e abra `index.html` no navegador.
 - **Publicar:** importe o repositório na Vercel (framework “Other”, sem comando de build). A raiz é servida como site estático.
 
